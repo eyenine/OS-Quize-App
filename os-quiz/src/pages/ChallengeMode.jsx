@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Sword, Users, Trophy, Play } from 'lucide-react';
+import { useUser } from '../contexts/UserContext';
 
 const ChallengeMode = () => {
+  const { recordChallengeResult } = useUser();
   const [gameStarted, setGameStarted] = useState(false);
   const [player1Score, setPlayer1Score] = useState(0);
   const [player2Score, setPlayer2Score] = useState(0);
@@ -30,6 +32,8 @@ const ChallengeMode = () => {
   const endGame = () => {
     setGameCompleted(true);
     setGameStarted(false);
+    const winner = player1Score > player2Score ? 1 : player2Score > player1Score ? 2 : 0;
+    recordChallengeResult(player1Score, player2Score, winner);
   };
 
   const winner = player1Score > player2Score ? 1 : player2Score > player1Score ? 2 : 0;

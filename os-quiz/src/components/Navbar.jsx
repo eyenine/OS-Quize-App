@@ -16,10 +16,12 @@ import {
 } from 'lucide-react';
 
 const Navbar = () => {
-  const { progress, badges } = useUser();
+  const { progress, badges, resetUser } = useUser();
   const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
 
   const navigation = [
     { name: 'Home', href: '/', icon: Home },
@@ -112,11 +114,11 @@ const Navbar = () => {
                       <div className="text-sm font-medium text-gray-900">OS Quiz Player</div>
                       <div className="text-xs text-gray-500">Level {progress.level}</div>
                     </div>
-                    <button className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center space-x-2">
+                    <button onClick={() => { setShowSettings(true); setShowUserMenu(false); }} className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center space-x-2">
                       <Settings className="w-4 h-4" />
                       <span>Settings</span>
                     </button>
-                    <button className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center space-x-2">
+                    <button onClick={() => { setConfirmReset(true); setShowUserMenu(false); }} className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center space-x-2">
                       <LogOut className="w-4 h-4" />
                       <span>Reset Progress</span>
                     </button>
@@ -124,6 +126,64 @@ const Navbar = () => {
                 )}
               </AnimatePresence>
             </div>
+
+            {/* Settings Modal */}
+            <AnimatePresence>
+              {showSettings && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+                >
+                  <motion.div
+                    initial={{ scale: 0.95, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.95, opacity: 0 }}
+                    className="bg-white rounded-xl shadow-2xl border border-gray-200 w-full max-w-md p-6"
+                  >
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="text-lg font-semibold text-gray-900">Settings</h3>
+                      <button onClick={() => setShowSettings(false)} className="text-gray-500 hover:text-gray-700">
+                        <X className="w-5 h-5" />
+                      </button>
+                    </div>
+                    <div className="space-y-4">
+                      <div className="text-sm text-gray-600">This dialog is a placeholder. Use in-quiz settings in Enhanced Quiz mode for detailed controls.</div>
+                    </div>
+                    <div className="mt-6 flex justify-end gap-2">
+                      <button onClick={() => setShowSettings(false)} className="px-4 py-2 rounded-md bg-gray-100 hover:bg-gray-200 text-gray-700">Close</button>
+                    </div>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Reset Confirmation */}
+            <AnimatePresence>
+              {confirmReset && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+                >
+                  <motion.div
+                    initial={{ scale: 0.95, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.95, opacity: 0 }}
+                    className="bg-white rounded-xl shadow-2xl border border-gray-200 w-full max-w-md p-6"
+                  >
+                    <h3 className="text-lg font-semibold text-gray-900 mb-2">Reset Progress</h3>
+                    <p className="text-sm text-gray-600">This will clear your level, XP, badges, and stats from this browser. This cannot be undone.</p>
+                    <div className="mt-6 flex justify-end gap-2">
+                      <button onClick={() => setConfirmReset(false)} className="px-4 py-2 rounded-md bg-gray-100 hover:bg-gray-200 text-gray-700">Cancel</button>
+                      <button onClick={() => { resetUser(); setConfirmReset(false); }} className="px-4 py-2 rounded-md bg-red-600 text-white hover:bg-red-700">Reset</button>
+                    </div>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* Mobile Menu Button */}
             <button

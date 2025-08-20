@@ -5,7 +5,8 @@ import {
   getUserStats, 
   updateUserStats,
   getUserBadges,
-  addUserBadge
+  addUserBadge,
+  saveChallengeScore
 } from '../utils/localStorage';
 import { calculateLevel, checkLevelUp } from '../utils/xpSystem';
 import { badges } from '../data/badges';
@@ -275,13 +276,31 @@ export const UserProvider = ({ children }) => {
     dispatch({ type: 'RESET_USER' });
   };
 
+  // Record a challenge mode result (wins/losses + persist recent scores)
+  const recordChallengeResult = (player1Score, player2Score, winner) => {
+    const updatedProgress = { ...state.progress };
+    if (winner === 1) {
+      updatedProgress.challengeWins = (updatedProgress.challengeWins || 0) + 1;
+    } else if (winner === 2) {
+      updatedProgress.challengeLosses = (updatedProgress.challengeLosses || 0) + 1;
+    }
+
+    updateUserProgress(updatedProgress);
+    dispatch({ type: 'UPDATE_PROGRESS', payload: updatedProgress });
+
+    // Persist the score history and re-check badges tied to challenge wins
+    saveChallengeScore(player1Score, player2Score, winner);
+    checkForNewBadges(updatedProgress, state.badges);
+  };
+
   const value = {
     ...state,
     addXP,
     updateQuizStats,
     awardBadge,
     resetUser,
-    checkForNewBadges
+    checkForNewBadges,
+    recordChallengeResult
   };
 
   return (
