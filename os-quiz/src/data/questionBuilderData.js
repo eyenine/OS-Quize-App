@@ -73,6 +73,9 @@ export const enhancedDiagramQuestions = [
     category: 'process_states',
     difficulty: 2,
     question: 'Arrange the process state transitions in the correct order',
+    options: ['New', 'Ready', 'Running', 'Waiting', 'Terminated'],
+    answer: ['New', 'Ready', 'Running', 'Waiting', 'Terminated'],
+    emojis: ['🆕', '🟢', '🔵', '⏸️', '🟥'],
     diagramType: 'state_diagram',
     elements: [
       { id: 'new', label: 'New', emoji: '🆕', x: 100, y: 100 },
@@ -116,6 +119,9 @@ export const enhancedDiagramQuestions = [
     category: 'memory_management',
     difficulty: 3,
     question: 'Connect the virtual memory components to show how address translation works',
+    options: ['Virtual Address', 'Page Table', 'Physical Address', 'RAM Memory'],
+    answer: ['Virtual Address', 'Page Table', 'Physical Address', 'RAM Memory'],
+    emojis: ['📍', '📋', '💾', '🧠'],
     diagramType: 'flow_diagram',
     elements: [
       { id: 'virtual_addr', label: 'Virtual Address', emoji: '📍', x: 100, y: 100 },

@@ -83,12 +83,20 @@ export const comprehensiveQuizData = [
   // Include original enhanced questions
   ...enhancedQuizData,
   
-  // Include Question Builder enhanced questions
-  ...enhancedScenarioQuestions,
-  ...enhancedDiagramQuestions,
-  ...enhancedFlashcardQuestions,
-  ...enhancedMCQQuestions
+  // Include Question Builder enhanced questions with fallbacks
+  ...(enhancedScenarioQuestions || []),
+  ...(enhancedDiagramQuestions || []),
+  ...(enhancedFlashcardQuestions || []),
+  ...(enhancedMCQQuestions || [])
 ];
+
+// Log the data for debugging
+console.log('EnhancedQuizData: comprehensiveQuizData created with', comprehensiveQuizData.length, 'questions');
+console.log('EnhancedQuizData: enhancedQuizData length:', enhancedQuizData?.length || 0);
+console.log('EnhancedQuizData: enhancedScenarioQuestions length:', enhancedScenarioQuestions?.length || 0);
+console.log('EnhancedQuizData: enhancedDiagramQuestions length:', enhancedDiagramQuestions?.length || 0);
+console.log('EnhancedQuizData: enhancedFlashcardQuestions length:', enhancedFlashcardQuestions?.length || 0);
+console.log('EnhancedQuizData: enhancedMCQQuestions length:', enhancedMCQQuestions?.length || 0);
 
 // Enhanced daily quests with Question Builder integration
 export const dailyQuests = [

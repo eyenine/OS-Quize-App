@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
+import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 import { CheckCircle, XCircle, Clock, Star, RotateCcw, Target, Award } from 'lucide-react';
 import { useUser } from '../contexts/UserContext';
 import { calculateXPReward } from '../utils/xpSystem';
@@ -31,6 +31,14 @@ const DiagramDragDrop = ({
 
   // Initialize diagram data
   useEffect(() => {
+    console.log('=== DiagramDragDrop: Initializing diagram data ===');
+    console.log('Question received:', question);
+    console.log('Question type:', question.type);
+    console.log('Question options:', question.options);
+    console.log('Question answer:', question.answer);
+    console.log('Question emojis:', question.emojis);
+    console.log('Question diagramPositions:', question.diagramPositions);
+    
     if (question.type === 'diagram' && question.diagramPositions) {
       try {
         // Create draggable items from options
@@ -40,6 +48,7 @@ const DiagramDragDrop = ({
           emoji: question.emojis && question.emojis[index] ? question.emojis[index] : '📋'
         }));
         
+        console.log('Created initial items:', initialItems);
         setItems(initialItems);
         
         // Create target positions if they exist
@@ -52,6 +61,7 @@ const DiagramDragDrop = ({
             expectedItem: question.options[index]
           }));
           
+          console.log('Created target positions:', positions);
           setTargetPositions(positions);
         }
       } catch (error) {
@@ -65,6 +75,10 @@ const DiagramDragDrop = ({
         setItems(fallbackItems);
         setTargetPositions([]);
       }
+    } else {
+      console.warn('Question is not a diagram type or missing diagramPositions');
+      console.warn('Question type:', question.type);
+      console.warn('Has diagramPositions:', !!question.diagramPositions);
     }
   }, [question]);
 
@@ -103,11 +117,20 @@ const DiagramDragDrop = ({
   };
 
   const handleDragEnd = (result) => {
-    if (!result.destination) return;
+    console.log('=== handleDragEnd called ===');
+    console.log('Drag result:', result);
+    
+    if (!result.destination) {
+      console.log('No destination, drag cancelled');
+      return;
+    }
 
     const newItems = Array.from(items);
     const [reorderedItem] = newItems.splice(result.source.index, 1);
     newItems.splice(result.destination.index, 0, reorderedItem);
+    
+    console.log('Reordered items:', newItems);
+    console.log('New user order:', newItems.map(item => item.content));
     
     setItems(newItems);
     setUserOrder(newItems.map(item => item.content));
