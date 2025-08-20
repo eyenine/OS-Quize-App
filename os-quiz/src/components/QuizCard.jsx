@@ -12,7 +12,8 @@ const QuizCard = ({
   totalQuestions,
   showExplanation = true,
   isTimed = false,
-  timeLimit = 30
+  timeLimit = 30,
+  showHint = true
 }) => {
   const { addXP } = useUser();
   const [selectedAnswer, setSelectedAnswer] = useState(null);

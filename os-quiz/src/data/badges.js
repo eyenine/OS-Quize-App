@@ -156,3 +156,4 @@ export const badgeColors = {
   rainbow: "from-red-400 via-yellow-400 to-green-400"
 };
 
+

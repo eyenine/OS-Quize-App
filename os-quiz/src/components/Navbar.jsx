@@ -25,6 +25,7 @@ const Navbar = () => {
     { name: 'Home', href: '/', icon: Home },
     { name: 'Learn', href: '/learn', icon: BookOpen },
     { name: 'Quiz', href: '/quiz', icon: Gamepad2 },
+    { name: 'Enhanced Quiz', href: '/enhanced-quiz', icon: Gamepad2 },
     { name: 'Challenge', href: '/challenge', icon: Sword },
     { name: 'Leaderboard', href: '/leaderboard', icon: Trophy },
   ];
@@ -195,4 +196,5 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
 

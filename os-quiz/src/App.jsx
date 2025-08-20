@@ -5,6 +5,7 @@ import Navbar from './components/Navbar'
 import Home from './pages/Home'
 import LearnMode from './pages/LearnMode'
 import QuizMode from './pages/QuizMode'
+import EnhancedQuizMode from './pages/EnhancedQuizMode'
 import ChallengeMode from './pages/ChallengeMode'
 import Leaderboard from './pages/Leaderboard'
 import { UserProvider } from './contexts/UserContext'
@@ -47,6 +48,16 @@ function App() {
                   <QuizMode />
                 </motion.div>
               } />
+              <Route path="/enhanced-quiz" element={
+                <motion.div
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -20 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <EnhancedQuizMode />
+                </motion.div>
+              } />
               <Route path="/challenge" element={
                 <motion.div
                   initial={{ opacity: 0, x: 20 }}
@@ -76,4 +87,5 @@ function App() {
 }
 
 export default App
+
 
