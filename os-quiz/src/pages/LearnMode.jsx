@@ -11,6 +11,8 @@ const LearnMode = () => {
   const [filteredQuestions, setFilteredQuestions] = useState([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [showQuiz, setShowQuiz] = useState(false);
+  const [shuffleOnStart, setShuffleOnStart] = useState(true);
+  const [endlessMode, setEndlessMode] = useState(false);
 
   useEffect(() => {
     filterQuestions();
@@ -26,6 +28,8 @@ const LearnMode = () => {
 
   const startQuiz = () => {
     if (filteredQuestions.length === 0) return;
+    const qs = shuffleOnStart ? [...filteredQuestions].sort(() => Math.random() - 0.5) : filteredQuestions;
+    setFilteredQuestions(qs);
     setShowQuiz(true);
     setCurrentQuestionIndex(0);
   };
@@ -37,6 +41,10 @@ const LearnMode = () => {
   const nextQuestion = () => {
     if (currentQuestionIndex < filteredQuestions.length - 1) {
       setCurrentQuestionIndex(prev => prev + 1);
+    } else if (endlessMode) {
+      const reshuffled = [...filteredQuestions].sort(() => Math.random() - 0.5);
+      setFilteredQuestions(reshuffled);
+      setCurrentQuestionIndex(0);
     } else {
       setShowQuiz(false);
     }
@@ -113,6 +121,17 @@ const LearnMode = () => {
                   </option>
                 ))}
               </select>
+            </div>
+
+            <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <label className="inline-flex items-center space-x-2">
+                <input type="checkbox" checked={shuffleOnStart} onChange={(e) => setShuffleOnStart(e.target.checked)} />
+                <span className="text-sm text-gray-700">Shuffle</span>
+              </label>
+              <label className="inline-flex items-center space-x-2">
+                <input type="checkbox" checked={endlessMode} onChange={(e) => setEndlessMode(e.target.checked)} />
+                <span className="text-sm text-gray-700">Endless Mode</span>
+              </label>
             </div>
 
             <button

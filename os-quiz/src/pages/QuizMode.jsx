@@ -8,7 +8,11 @@ import { Gamepad2, Clock, Target, Star } from 'lucide-react';
 const QuizMode = () => {
   const { progress, updateQuizStats } = useUser();
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [questionCountMode, setQuestionCountMode] = useState('preset'); // 'preset' | 'all' | 'custom'
   const [questionCount, setQuestionCount] = useState(10);
+  const [customQuestionCount, setCustomQuestionCount] = useState(25);
+  const [endlessMode, setEndlessMode] = useState(false);
+  const [isTimed, setIsTimed] = useState(true);
   const [timeLimit, setTimeLimit] = useState(30);
   const [quizQuestions, setQuizQuestions] = useState([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -17,8 +21,11 @@ const QuizMode = () => {
   const [quizResults, setQuizResults] = useState([]);
   const [startTime, setStartTime] = useState(null);
   const [totalTime, setTotalTime] = useState(0);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [shouldAutostart, setShouldAutostart] = useState(false);
 
   const generateQuiz = () => {
+    setIsGenerating(true);
     let availableQuestions = [...quizData];
     
     if (selectedCategory !== 'all') {
@@ -27,19 +34,32 @@ const QuizMode = () => {
 
     // Shuffle and select questions
     const shuffled = availableQuestions.sort(() => Math.random() - 0.5);
-    const selected = shuffled.slice(0, Math.min(questionCount, shuffled.length));
+    let targetCount = questionCount;
+    if (endlessMode) {
+      targetCount = availableQuestions.length;
+    } else if (questionCountMode === 'all') {
+      targetCount = availableQuestions.length;
+    } else if (questionCountMode === 'custom') {
+      targetCount = Math.max(1, Math.min(customQuestionCount, availableQuestions.length));
+    }
+    const selected = shuffled.slice(0, Math.min(targetCount, shuffled.length));
     
     setQuizQuestions(selected);
     setCurrentQuestionIndex(0);
     setQuizResults([]);
     setQuizStarted(false);
     setQuizCompleted(false);
+    setIsGenerating(false);
   };
 
   const startQuiz = () => {
     if (quizQuestions.length === 0) return;
     setQuizStarted(true);
-    setStartTime(Date.now());
+    if (isTimed) {
+      setStartTime(Date.now());
+    } else {
+      setStartTime(null);
+    }
   };
 
   const handleAnswer = (result) => {
@@ -50,28 +70,43 @@ const QuizMode = () => {
     if (currentQuestionIndex < quizQuestions.length - 1) {
       setCurrentQuestionIndex(prev => prev + 1);
     } else {
-      // Quiz completed
-      const endTime = Date.now();
-      const totalTimeSpent = (endTime - startTime) / 1000;
-      setTotalTime(totalTimeSpent);
-      setQuizCompleted(true);
-      
-      // Update stats
-      const correctAnswers = quizResults.filter(r => r.isCorrect).length;
-      const accuracy = (correctAnswers / quizResults.length) * 100;
-      
-      updateQuizStats({
-        correctAnswers,
-        totalQuestions: quizResults.length,
-        timeSpent: totalTimeSpent,
-        accuracy
-      });
+      if (endlessMode) {
+        // Reshuffle and continue endlessly
+        const reshuffled = [...quizQuestions].sort(() => Math.random() - 0.5);
+        setQuizQuestions(reshuffled);
+        setCurrentQuestionIndex(0);
+      } else {
+        // Quiz completed
+        const endTime = isTimed ? Date.now() : null;
+        const totalTimeSpent = isTimed && startTime ? (endTime - startTime) / 1000 : 0;
+        setTotalTime(totalTimeSpent);
+        setQuizCompleted(true);
+        
+        // Update stats
+        const correctAnswers = quizResults.filter(r => r.isCorrect).length;
+        const accuracy = (quizResults.length > 0) ? (correctAnswers / quizResults.length) * 100 : 0;
+        
+        updateQuizStats({
+          correctAnswers,
+          totalQuestions: quizResults.length,
+          timeSpent: totalTimeSpent,
+          accuracy
+        });
+      }
     }
   };
 
   const restartQuiz = () => {
     generateQuiz();
   };
+
+  // Auto-start after generation when requested
+  useEffect(() => {
+    if (shouldAutostart && quizQuestions.length > 0) {
+      setShouldAutostart(false);
+      startQuiz();
+    }
+  }, [shouldAutostart, quizQuestions]);
 
   const getCategoryIcon = (categoryId) => {
     const category = categories.find(c => c.id === categoryId);
@@ -150,7 +185,7 @@ const QuizMode = () => {
 
   if (quizStarted) {
     const currentQuestion = quizQuestions[currentQuestionIndex];
-    const progress = (currentQuestionIndex / quizQuestions.length) * 100;
+    const progressPercent = (currentQuestionIndex / quizQuestions.length) * 100;
 
     return (
       <div className="min-h-screen py-8 px-4">
@@ -161,14 +196,18 @@ const QuizMode = () => {
               <span className="text-sm font-medium text-gray-700">
                 Question {currentQuestionIndex + 1} of {quizQuestions.length}
               </span>
-              <span className="text-sm font-medium text-gray-700">
-                {Math.floor((Date.now() - startTime) / 1000)}s elapsed
-              </span>
+              {isTimed ? (
+                <span className="text-sm font-medium text-gray-700">
+                  {Math.floor((Date.now() - (startTime || Date.now())) / 1000)}s elapsed
+                </span>
+              ) : (
+                <span className="text-sm font-medium text-gray-500">Untimed</span>
+              )}
             </div>
             <div className="w-full bg-gray-200 rounded-full h-2">
               <div 
                 className="bg-gradient-to-r from-primary-500 to-secondary-500 h-2 rounded-full transition-all duration-300"
-                style={{ width: `${progress}%` }}
+                style={{ width: `${progressPercent}%` }}
               ></div>
             </div>
           </div>
@@ -180,9 +219,13 @@ const QuizMode = () => {
             questionNumber={currentQuestionIndex + 1}
             totalQuestions={quizQuestions.length}
             showExplanation={false}
-            isTimed={true}
+            isTimed={isTimed}
             timeLimit={timeLimit}
           />
+
+          <div className="mt-6 flex justify-center">
+            <button onClick={() => setQuizCompleted(true)} className="btn-secondary">Stop Quiz</button>
+          </div>
         </div>
       </div>
     );
@@ -235,33 +278,88 @@ const QuizMode = () => {
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Questions
               </label>
-              <select
-                value={questionCount}
-                onChange={(e) => setQuestionCount(parseInt(e.target.value))}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg"
-              >
-                <option value={5}>5 Questions</option>
-                <option value={10}>10 Questions</option>
-                <option value={15}>15 Questions</option>
-                <option value={20}>20 Questions</option>
-              </select>
+              {!endlessMode && (
+                <div className="space-y-2">
+                  <select
+                    value={questionCountMode}
+                    onChange={(e) => setQuestionCountMode(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                  >
+                    <option value="preset">Preset</option>
+                    <option value="all">All Available</option>
+                    <option value="custom">Custom</option>
+                  </select>
+                  {questionCountMode === 'preset' && (
+                    <select
+                      value={questionCount}
+                      onChange={(e) => setQuestionCount(parseInt(e.target.value))}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                    >
+                      <option value={5}>5</option>
+                      <option value={10}>10</option>
+                      <option value={15}>15</option>
+                      <option value={20}>20</option>
+                      <option value={30}>30</option>
+                      <option value={50}>50</option>
+                      <option value={100}>100</option>
+                    </select>
+                  )}
+                  {questionCountMode === 'custom' && (
+                    <input
+                      type="number"
+                      min={1}
+                      max={10000}
+                      value={customQuestionCount}
+                      onChange={(e) => setCustomQuestionCount(parseInt(e.target.value) || 1)}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                    />
+                  )}
+                </div>
+              )}
+              {endlessMode && (
+                <div className="text-sm text-gray-500">Endless mode will continuously cycle through questions.</div>
+              )}
             </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Time Limit
+                Timer
               </label>
-              <select
-                value={timeLimit}
-                onChange={(e) => setTimeLimit(parseInt(e.target.value))}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg"
-              >
-                <option value={15}>15 seconds</option>
-                <option value={30}>30 seconds</option>
-                <option value={45}>45 seconds</option>
-                <option value={60}>60 seconds</option>
-              </select>
+              <div className="space-y-2">
+                <select
+                  value={isTimed ? 'timed' : 'off'}
+                  onChange={(e) => setIsTimed(e.target.value === 'timed')}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                >
+                  <option value="timed">Timed</option>
+                  <option value="off">Off (untimed)</option>
+                </select>
+                {isTimed && (
+                  <select
+                    value={timeLimit}
+                    onChange={(e) => setTimeLimit(parseInt(e.target.value))}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                  >
+                    <option value={10}>10 seconds</option>
+                    <option value={15}>15 seconds</option>
+                    <option value={30}>30 seconds</option>
+                    <option value={45}>45 seconds</option>
+                    <option value={60}>60 seconds</option>
+                    <option value={90}>90 seconds</option>
+                    <option value={120}>120 seconds</option>
+                    <option value={300}>5 minutes</option>
+                  </select>
+                )}
+              </div>
             </div>
+          </div>
+
+          <div className="flex items-center justify-between mb-6">
+            <label className="inline-flex items-center space-x-2">
+              <input type="checkbox" checked={endlessMode} onChange={(e) => setEndlessMode(e.target.checked)} />
+              <span className="text-sm text-gray-700">Endless Mode (infinite)</span>
+            </label>
+            {isGenerating && <span className="text-sm text-gray-500">Preparing questions…</span>}
           </div>
 
           <button
@@ -272,12 +370,11 @@ const QuizMode = () => {
           </button>
 
           <button
-            onClick={startQuiz}
-            disabled={quizQuestions.length === 0}
-            className={`btn-primary ${quizQuestions.length === 0 ? 'opacity-50 cursor-not-allowed' : ''}`}
+            onClick={() => { setShouldAutostart(true); generateQuiz(); }}
+            className="btn-primary"
           >
             <Gamepad2 className="w-5 h-5 mr-2" />
-            Start Quiz ({quizQuestions.length} questions)
+            Start Quiz
           </button>
         </motion.div>
 
