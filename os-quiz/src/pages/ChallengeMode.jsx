@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Sword, Users, Trophy, Play } from 'lucide-react';
 import { useUser } from '../contexts/UserContext';
+import QuizCard from '../components/QuizCard';
+import { quizData, categories } from '../data/quizData';
 
 const ChallengeMode = () => {
   const { recordChallengeResult } = useUser();
@@ -10,8 +12,24 @@ const ChallengeMode = () => {
   const [player2Score, setPlayer2Score] = useState(0);
   const [currentPlayer, setCurrentPlayer] = useState(1);
   const [gameCompleted, setGameCompleted] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [questionCount, setQuestionCount] = useState(10);
+  const [isTimed, setIsTimed] = useState(true);
+  const [timeLimit, setTimeLimit] = useState(30);
+  const [questions, setQuestions] = useState([]);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
 
   const startGame = () => {
+    // Build question set
+    let available = [...quizData];
+    if (selectedCategory !== 'all') {
+      available = available.filter(q => q.category === selectedCategory);
+    }
+    const shuffled = available.sort(() => Math.random() - 0.5);
+    const selected = shuffled.slice(0, Math.min(questionCount, shuffled.length));
+
+    setQuestions(selected);
+    setCurrentQuestionIndex(0);
     setGameStarted(true);
     setPlayer1Score(0);
     setPlayer2Score(0);
@@ -19,13 +37,21 @@ const ChallengeMode = () => {
     setGameCompleted(false);
   };
 
-  const handleAnswer = (isCorrect) => {
+  const handleAnswer = (result) => {
+    const isCorrect = result?.isCorrect;
     if (currentPlayer === 1) {
       setPlayer1Score(prev => prev + (isCorrect ? 10 : 0));
-      setCurrentPlayer(2);
     } else {
       setPlayer2Score(prev => prev + (isCorrect ? 10 : 0));
-      setCurrentPlayer(1);
+    }
+  };
+
+  const goToNext = () => {
+    if (currentQuestionIndex < questions.length - 1) {
+      setCurrentQuestionIndex(prev => prev + 1);
+      setCurrentPlayer(prev => (prev === 1 ? 2 : 1));
+    } else {
+      endGame();
     }
   };
 
@@ -77,20 +103,18 @@ const ChallengeMode = () => {
   }
 
   if (gameStarted) {
+    const currentQuestion = questions[currentQuestionIndex];
+    const progressPercent = (currentQuestionIndex / (questions.length || 1)) * 100;
     return (
       <div className="min-h-screen py-8 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-gray-900 mb-4">
-              Challenge Mode ⚔️
-            </h1>
-            <p className="text-gray-600">
-              Two players compete on the same device
-            </p>
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">Challenge Mode ⚔️</h1>
+            <p className="text-gray-600">Two players take turns answering questions</p>
           </div>
 
-          {/* Score Display */}
-          <div className="grid grid-cols-2 gap-8 mb-8">
+          {/* Score and Turn Display */}
+          <div className="grid grid-cols-2 gap-8 mb-6">
             <div className={`card text-center ${currentPlayer === 1 ? 'ring-2 ring-blue-500' : ''}`}>
               <div className="text-3xl font-bold text-blue-600 mb-2">{player1Score}</div>
               <div className="text-lg text-gray-700">Player 1</div>
@@ -103,34 +127,32 @@ const ChallengeMode = () => {
             </div>
           </div>
 
-          {/* Game Controls */}
-          <div className="card text-center">
-            <h3 className="text-xl font-bold text-gray-900 mb-4">
-              Player {currentPlayer}'s Turn
-            </h3>
-            <p className="text-gray-600 mb-6">
-              Answer correctly to earn points!
-            </p>
-            
-            <div className="flex justify-center space-x-4 mb-6">
-              <button
-                onClick={() => handleAnswer(true)}
-                className="px-6 py-3 bg-success-500 text-white rounded-lg hover:bg-success-600 transition-colors"
-              >
-                ✅ Correct Answer
-              </button>
-              <button
-                onClick={() => handleAnswer(false)}
-                className="px-6 py-3 bg-danger-500 text-white rounded-lg hover:bg-danger-600 transition-colors"
-              >
-                ❌ Wrong Answer
-              </button>
+          {/* Progress Bar */}
+          <div className="mb-6">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-sm font-medium text-gray-700">
+                Question {currentQuestionIndex + 1} of {questions.length}
+              </span>
+              <button onClick={endGame} className="text-sm text-gray-600 hover:text-gray-800">End Game</button>
             </div>
-
-            <button onClick={endGame} className="btn-secondary">
-              End Game
-            </button>
+            <div className="w-full bg-gray-200 rounded-full h-2">
+              <div className="bg-gradient-to-r from-primary-500 to-secondary-500 h-2 rounded-full transition-all duration-300" style={{ width: `${progressPercent}%` }}></div>
+            </div>
           </div>
+
+          {/* Question Card */}
+          {currentQuestion && (
+            <QuizCard
+              question={currentQuestion}
+              onAnswer={handleAnswer}
+              onNext={goToNext}
+              questionNumber={currentQuestionIndex + 1}
+              totalQuestions={questions.length}
+              showExplanation={false}
+              isTimed={isTimed}
+              timeLimit={timeLimit}
+            />
+          )}
         </div>
       </div>
     );
@@ -182,6 +204,63 @@ const ChallengeMode = () => {
               <div className="text-3xl mb-2">🏆</div>
               <h3 className="font-semibold text-gray-900 mb-2">Win the Game</h3>
               <p className="text-sm text-gray-600">Highest score takes the victory</p>
+            </div>
+          </div>
+
+          {/* Game Options */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Category</label>
+              <select
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+              >
+                <option value="all">All Categories</option>
+                {categories.map((category) => (
+                  <option key={category.id} value={category.id}>
+                    {category.icon} {category.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Questions</label>
+              <select
+                value={questionCount}
+                onChange={(e) => setQuestionCount(parseInt(e.target.value))}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+              >
+                <option value={5}>5</option>
+                <option value={10}>10</option>
+                <option value={15}>15</option>
+                <option value={20}>20</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Timer</label>
+              <div className="space-y-2">
+                <select
+                  value={isTimed ? 'timed' : 'off'}
+                  onChange={(e) => setIsTimed(e.target.value === 'timed')}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                >
+                  <option value="timed">Timed</option>
+                  <option value="off">Off</option>
+                </select>
+                {isTimed && (
+                  <select
+                    value={timeLimit}
+                    onChange={(e) => setTimeLimit(parseInt(e.target.value))}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                  >
+                    <option value={15}>15s</option>
+                    <option value={30}>30s</option>
+                    <option value={45}>45s</option>
+                    <option value={60}>60s</option>
+                  </select>
+                )}
+              </div>
             </div>
           </div>
 
