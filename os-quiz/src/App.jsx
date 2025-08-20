@@ -1,13 +1,13 @@
-import React from 'react'
+import React, { Suspense, lazy } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import Navbar from './components/Navbar'
-import Home from './pages/Home'
-import LearnMode from './pages/LearnMode'
-import QuizMode from './pages/QuizMode'
-import EnhancedQuizMode from './pages/EnhancedQuizMode'
-import ChallengeMode from './pages/ChallengeMode'
-import Leaderboard from './pages/Leaderboard'
+const Home = lazy(() => import('./pages/Home'))
+const LearnMode = lazy(() => import('./pages/LearnMode'))
+const QuizMode = lazy(() => import('./pages/QuizMode'))
+const EnhancedQuizMode = lazy(() => import('./pages/EnhancedQuizMode'))
+const ChallengeMode = lazy(() => import('./pages/ChallengeMode'))
+const Leaderboard = lazy(() => import('./pages/Leaderboard'))
 import { UserProvider } from './contexts/UserContext'
 
 function App() {
@@ -17,6 +17,7 @@ function App() {
         <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
           <Navbar />
           <AnimatePresence mode="wait">
+            <Suspense fallback={<div className="p-8 text-center text-gray-600">Loading...</div>}>
             <Routes>
               <Route path="/" element={
                 <motion.div
@@ -79,6 +80,7 @@ function App() {
                 </motion.div>
               } />
             </Routes>
+            </Suspense>
           </AnimatePresence>
         </div>
       </Router>
