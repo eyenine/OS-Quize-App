@@ -269,6 +269,24 @@ export const UserProvider = ({ children }) => {
     dispatch({ type: 'UPDATE_STATS', payload: updatedStats });
   };
 
+  // Record challenge outcome (Player 1 = user, Player 2 = opponent)
+  const recordChallengeOutcome = (winner) => {
+    const current = state.progress;
+    const updatedProgress = {
+      ...current,
+      challengeWins: current.challengeWins + (winner === 1 ? 1 : 0),
+      challengeLosses: current.challengeLosses + (winner === 2 ? 1 : 0)
+    };
+
+    updateUserProgress(updatedProgress);
+    dispatch({ type: 'UPDATE_PROGRESS', payload: updatedProgress });
+
+    // Check for badges dependent on challenge wins
+    checkForNewBadges(updatedProgress, state.badges);
+
+    return updatedProgress;
+  };
+
   // Reset user data
   const resetUser = () => {
     localStorage.clear();
@@ -281,7 +299,8 @@ export const UserProvider = ({ children }) => {
     updateQuizStats,
     awardBadge,
     resetUser,
-    checkForNewBadges
+    checkForNewBadges,
+    recordChallengeOutcome
   };
 
   return (
