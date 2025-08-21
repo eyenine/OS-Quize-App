@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { 
@@ -23,6 +23,13 @@ const OSAlgorithms = () => {
   const [selectedAlgorithm, setSelectedAlgorithm] = useState(null);
   const [activeTab, setActiveTab] = useState('overview');
   const [showHelp, setShowHelp] = useState(false);
+  const detailsRef = useRef(null);
+
+  useEffect(() => {
+    if (selectedAlgorithm && detailsRef.current) {
+      detailsRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [selectedAlgorithm]);
 
   const algorithms = [
     {
@@ -272,7 +279,7 @@ const OSAlgorithms = () => {
           
           <div className="flex space-x-2">
             <button
-              onClick={() => setSelectedAlgorithm(algorithm)}
+              onClick={() => { setSelectedAlgorithm(algorithm); setActiveTab('overview'); }}
               className="flex-1 bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg font-medium transition-colors duration-200 flex items-center justify-center"
             >
               <Info className="w-4 h-4 mr-2" />
@@ -1019,13 +1026,24 @@ const OSAlgorithms = () => {
 
         {/* Selected Algorithm Details */}
         {selectedAlgorithm && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="bg-white rounded-xl shadow-lg p-8"
-          >
-            {renderAlgorithmDetails(selectedAlgorithm)}
-          </motion.div>
+          <>
+            <motion.div
+              ref={detailsRef}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="bg-white rounded-xl shadow-lg p-8"
+            >
+              {renderAlgorithmDetails(selectedAlgorithm)}
+            </motion.div>
+            <div className="text-center mt-6">
+              <button
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                className="bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-2 rounded-lg font-medium transition-colors duration-200"
+              >
+                Back to top
+              </button>
+            </div>
+          </>
         )}
       </div>
     </div>
