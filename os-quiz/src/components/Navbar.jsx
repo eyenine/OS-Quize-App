@@ -12,7 +12,8 @@ import {
   X,
   User,
   Settings,
-  LogOut
+  LogOut,
+  Brain
 } from 'lucide-react';
 
 const Navbar = () => {
@@ -27,6 +28,7 @@ const Navbar = () => {
     { name: 'Quiz', href: '/quiz', icon: Gamepad2 },
     { name: 'Enhanced Quiz', href: '/enhanced-quiz', icon: Gamepad2 },
     { name: 'Challenge', href: '/challenge', icon: Sword },
+    { name: 'Algorithms', href: '/algorithms', icon: Brain },
     { name: 'Leaderboard', href: '/leaderboard', icon: Trophy },
   ];
 

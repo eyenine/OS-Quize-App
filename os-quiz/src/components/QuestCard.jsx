@@ -180,3 +180,4 @@ const QuestCard = ({ quest, onClaim, isCompleted = false }) => {
 };
 
 export default QuestCard;
+

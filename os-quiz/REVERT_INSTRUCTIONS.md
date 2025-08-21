@@ -33,3 +33,4 @@ git checkout HEAD -- src/pages/EnhancedQuizMode.jsx
 ✅ **New design implemented**: `EnhancedQuizMode.jsx`
 
 You can always go back to the previous design using any of the methods above!
+
