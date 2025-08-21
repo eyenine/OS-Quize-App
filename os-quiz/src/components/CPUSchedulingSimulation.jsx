@@ -293,8 +293,14 @@ const CPUSchedulingSimulation = () => {
     })));
   };
 
-  const pauseGame = () => {
-    setIsPlaying(false);
+
+
+  const togglePause = () => {
+    if (isPlaying) {
+      setIsPlaying(false);
+    } else {
+      setIsPlaying(true);
+    }
   };
 
   const resetGame = () => {
@@ -429,11 +435,11 @@ const CPUSchedulingSimulation = () => {
       {/* Game Controls */}
       <div className="flex justify-center space-x-4">
         <button
-          onClick={pauseGame}
+          onClick={togglePause}
           className="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg flex items-center space-x-2"
         >
-          <Pause className="w-4 h-4" />
-          <span>Pause</span>
+          {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+          <span>{isPlaying ? 'Pause' : 'Resume'}</span>
         </button>
         <button
           onClick={resetGame}

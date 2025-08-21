@@ -13,12 +13,16 @@ import {
   Users,
   Shield,
   AlertTriangle,
-  CheckCircle
+  CheckCircle,
+  HelpCircle,
+  Info,
+  Star
 } from 'lucide-react';
 
 const OSAlgorithms = () => {
   const [selectedAlgorithm, setSelectedAlgorithm] = useState(null);
   const [activeTab, setActiveTab] = useState('overview');
+  const [showHelp, setShowHelp] = useState(false);
 
   const algorithms = [
     {
@@ -29,7 +33,9 @@ const OSAlgorithms = () => {
       difficulty: "Intermediate",
       category: "Process Management",
       timeComplexity: "O(n² × m)",
-      spaceComplexity: "O(n × m)"
+      spaceComplexity: "O(n × m)",
+      estimatedTime: "10-15 min",
+      bestFor: "Understanding resource allocation and deadlock prevention"
     },
     {
       id: 'cpu-scheduling',
@@ -39,7 +45,9 @@ const OSAlgorithms = () => {
       difficulty: "Beginner",
       category: "CPU Scheduling",
       timeComplexity: "O(n log n)",
-      spaceComplexity: "O(n)"
+      spaceComplexity: "O(n)",
+      estimatedTime: "15-20 min",
+      bestFor: "Learning process scheduling and performance analysis"
     },
     {
       id: 'memory-management',
@@ -49,7 +57,9 @@ const OSAlgorithms = () => {
       difficulty: "Intermediate",
       category: "Memory Management",
       timeComplexity: "O(n)",
-      spaceComplexity: "O(n)"
+      spaceComplexity: "O(n)",
+      estimatedTime: "12-18 min",
+      bestFor: "Understanding memory allocation strategies and fragmentation"
     },
     {
       id: 'process-synchronization',
@@ -59,7 +69,9 @@ const OSAlgorithms = () => {
       difficulty: "Advanced",
       category: "Process Management",
       timeComplexity: "O(n)",
-      spaceComplexity: "O(n)"
+      spaceComplexity: "O(n)",
+      estimatedTime: "20-25 min",
+      bestFor: "Learning concurrent programming and synchronization primitives"
     },
     {
       id: 'deadlock',
@@ -69,7 +81,9 @@ const OSAlgorithms = () => {
       difficulty: "Intermediate",
       category: "Process Management",
       timeComplexity: "O(n² × m)",
-      spaceComplexity: "O(n × m)"
+      spaceComplexity: "O(n × m)",
+      estimatedTime: "15-20 min",
+      bestFor: "Understanding deadlock scenarios and prevention strategies"
     },
     {
       id: 'disk-scheduling',
@@ -79,7 +93,9 @@ const OSAlgorithms = () => {
       difficulty: "Beginner",
       category: "I/O Management",
       timeComplexity: "O(n log n)",
-      spaceComplexity: "O(n)"
+      spaceComplexity: "O(n)",
+      estimatedTime: "10-15 min",
+      bestFor: "Learning I/O optimization and disk access patterns"
     },
     {
       id: 'file-system',
@@ -89,7 +105,9 @@ const OSAlgorithms = () => {
       difficulty: "Intermediate",
       category: "File Management",
       timeComplexity: "O(n)",
-      spaceComplexity: "O(n)"
+      spaceComplexity: "O(n)",
+      estimatedTime: "12-18 min",
+      bestFor: "Understanding file storage and retrieval mechanisms"
     },
     {
       id: 'page-replacement',
@@ -99,9 +117,184 @@ const OSAlgorithms = () => {
       difficulty: "Intermediate",
       category: "Memory Management",
       timeComplexity: "O(n)",
-      spaceComplexity: "O(n)"
+      spaceComplexity: "O(n)",
+      estimatedTime: "15-20 min",
+      bestFor: "Learning virtual memory management and page fault optimization"
     }
   ];
+
+  const getDifficultyColor = (difficulty) => {
+    switch (difficulty) {
+      case 'Beginner': return 'bg-green-100 text-green-800';
+      case 'Intermediate': return 'bg-yellow-100 text-yellow-800';
+      case 'Advanced': return 'bg-red-100 text-red-800';
+      default: return 'bg-gray-100 text-gray-800';
+    }
+  };
+
+  const getCategoryColor = (category) => {
+    switch (category) {
+      case 'CPU Scheduling': return 'bg-blue-100 text-blue-800';
+      case 'Memory Management': return 'bg-purple-100 text-purple-800';
+      case 'Process Management': return 'bg-indigo-100 text-indigo-800';
+      case 'I/O Management': return 'bg-orange-100 text-orange-800';
+      case 'File Management': return 'bg-pink-100 text-pink-800';
+      default: return 'bg-gray-100 text-gray-800';
+    }
+  };
+
+  const renderHelpSection = () => (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 p-6 rounded-xl mb-8"
+    >
+      <div className="flex items-center justify-between mb-4">
+        <h3 className="text-xl font-bold text-blue-800 flex items-center">
+          <HelpCircle className="w-6 h-6 mr-2" />
+          How to Use This Section
+        </h3>
+        <button
+          onClick={() => setShowHelp(!showHelp)}
+          className="text-blue-600 hover:text-blue-800 transition-colors"
+        >
+          {showHelp ? 'Hide' : 'Show'} Details
+        </button>
+      </div>
+      
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+        <div className="text-center p-4 bg-white rounded-lg border border-blue-200">
+          <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+            <BookOpen className="w-6 h-6 text-blue-600" />
+          </div>
+          <h4 className="font-semibold text-blue-800 mb-2">1. Learn</h4>
+          <p className="text-sm text-blue-700">Read algorithm explanations and examples</p>
+        </div>
+        
+        <div className="text-center p-4 bg-white rounded-lg border border-blue-200">
+          <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+            <Play className="w-6 h-6 text-green-600" />
+          </div>
+          <h4 className="font-semibold text-green-800 mb-2">2. Practice</h4>
+          <p className="text-sm text-green-700">Try interactive simulations</p>
+        </div>
+        
+        <div className="text-center p-4 bg-white rounded-lg border border-blue-200">
+          <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+            <Trophy className="w-6 h-6 text-purple-600" />
+          </div>
+          <h4 className="font-semibold text-purple-800 mb-2">3. Master</h4>
+          <p className="text-sm text-purple-700">Earn XP and badges</p>
+        </div>
+      </div>
+
+      {showHelp && (
+        <motion.div
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: 'auto' }}
+          className="space-y-4"
+        >
+          <div className="bg-white p-4 rounded-lg border border-blue-200">
+            <h4 className="font-semibold text-blue-800 mb-2">💡 Pro Tips:</h4>
+            <ul className="text-sm text-blue-700 space-y-1">
+              <li>• Start with Beginner algorithms if you're new to OS concepts</li>
+              <li>• Use the Overview tab to understand the theory before simulation</li>
+              <li>• Try different parameters in simulations to see how they affect performance</li>
+              <li>• Check the Examples tab for step-by-step walkthroughs</li>
+              <li>• Earn badges by completing simulations with high scores</li>
+            </ul>
+          </div>
+          
+          <div className="bg-white p-4 rounded-lg border border-blue-200">
+            <h4 className="font-semibold text-blue-800 mb-2">🎯 Learning Path:</h4>
+            <div className="text-sm text-blue-700">
+              <p className="mb-2"><strong>Beginner:</strong> CPU Scheduling → Disk Scheduling</p>
+              <p className="mb-2"><strong>Intermediate:</strong> Memory Management → File System → Page Replacement</p>
+              <p><strong>Advanced:</strong> Process Synchronization → Deadlock Algorithms</p>
+            </div>
+          </div>
+        </motion.div>
+      )}
+    </motion.div>
+  );
+
+  const renderAlgorithmCard = (algorithm) => {
+    const Icon = algorithm.icon;
+    return (
+      <motion.div
+        key={algorithm.id}
+        whileHover={{ scale: 1.02, y: -5 }}
+        whileTap={{ scale: 0.98 }}
+        className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-primary-200"
+      >
+        <div className="p-6">
+          <div className="flex items-start justify-between mb-4">
+            <div className="flex items-center space-x-3">
+              <div className="w-12 h-12 bg-gradient-to-r from-primary-500 to-primary-600 rounded-lg flex items-center justify-center">
+                <Icon className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-gray-800">{algorithm.name}</h3>
+                <p className="text-sm text-gray-600">{algorithm.description}</p>
+              </div>
+            </div>
+            <div className="flex flex-col items-end space-y-2">
+              <span className={`px-2 py-1 rounded-full text-xs font-medium ${getDifficultyColor(algorithm.difficulty)}`}>
+                {algorithm.difficulty}
+              </span>
+              <span className={`px-2 py-1 rounded-full text-xs font-medium ${getCategoryColor(algorithm.category)}`}>
+                {algorithm.category}
+              </span>
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-2 gap-4 mb-4 text-sm">
+            <div>
+              <span className="text-gray-500">Time Complexity:</span>
+              <div className="font-mono text-gray-700">{algorithm.timeComplexity}</div>
+            </div>
+            <div>
+              <span className="text-gray-500">Space Complexity:</span>
+              <div className="font-mono text-gray-700">{algorithm.spaceComplexity}</div>
+            </div>
+          </div>
+          
+          <div className="space-y-2 mb-4">
+            <div className="flex items-center text-sm text-gray-600">
+              <Clock className="w-4 h-4 mr-2" />
+              <span>Estimated Time: <strong>{algorithm.estimatedTime}</strong></span>
+            </div>
+            <div className="flex items-center text-sm text-gray-600">
+              <Star className="w-4 h-4 mr-2" />
+              <span>Best For: {algorithm.bestFor}</span>
+            </div>
+          </div>
+          
+          <div className="flex space-x-2">
+            <button
+              onClick={() => setSelectedAlgorithm(algorithm)}
+              className="flex-1 bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg font-medium transition-colors duration-200 flex items-center justify-center"
+            >
+              <Info className="w-4 h-4 mr-2" />
+              Learn More
+            </button>
+            <Link to={`/${algorithm.id === 'bankers' ? 'bankers-simulation' : 
+                           algorithm.id === 'cpu-scheduling' ? 'cpu-scheduling' :
+                           algorithm.id === 'memory-management' ? 'memory-management' :
+                           algorithm.id === 'process-synchronization' ? 'process-synchronization' :
+                           algorithm.id === 'deadlock' ? 'deadlock-simulation' :
+                           algorithm.id === 'disk-scheduling' ? 'disk-scheduling' :
+                           algorithm.id === 'file-system' ? 'file-system' :
+                           'page-replacement'}`} 
+                  className="flex-1 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-medium transition-colors duration-200 flex items-center justify-center">
+              <Play className="w-4 h-4 mr-2" />
+              Try It
+            </Link>
+          </div>
+        </div>
+      </motion.div>
+    );
+  };
 
   const renderAlgorithmDetails = (algorithm) => {
     if (!algorithm) return null;
@@ -816,84 +1009,24 @@ const OSAlgorithms = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Algorithm List */}
-          <div className="lg:col-span-1">
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <h2 className="text-xl font-bold text-gray-800 mb-6 flex items-center">
-                <Brain className="w-6 h-6 mr-2 text-primary-600" />
-                Available Algorithms
-              </h2>
-              <div className="space-y-3">
-                {algorithms.map((algorithm) => {
-                  const Icon = algorithm.icon;
-                  return (
-                    <motion.button
-                      key={algorithm.id}
-                      onClick={() => setSelectedAlgorithm(algorithm)}
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      className={`w-full p-4 rounded-lg border-2 transition-all duration-200 text-left ${
-                        selectedAlgorithm?.id === algorithm.id
-                          ? 'border-primary-500 bg-primary-50 shadow-md'
-                          : 'border-gray-200 bg-gray-50 hover:border-primary-300 hover:bg-primary-25'
-                      }`}
-                    >
-                      <div className="flex items-center space-x-3">
-                        <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                          selectedAlgorithm?.id === algorithm.id
-                            ? 'bg-primary-500 text-white'
-                            : 'bg-gray-200 text-gray-600'
-                        }`}>
-                          <Icon className="w-5 h-5" />
-                        </div>
-                        <div className="flex-1">
-                          <h3 className="font-semibold text-gray-800">{algorithm.name}</h3>
-                          <p className="text-sm text-gray-600">{algorithm.description}</p>
-                          <div className="flex items-center space-x-2 mt-2">
-                            <span className="px-2 py-1 bg-gray-200 text-gray-700 rounded-full text-xs">
-                              {algorithm.difficulty}
-                            </span>
-                            <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">
-                              {algorithm.category}
-                            </span>
-                          </div>
-                        </div>
-                        <ArrowRight className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${
-                          selectedAlgorithm?.id === algorithm.id ? 'rotate-90' : ''
-                        }`} />
-                      </div>
-                    </motion.button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
+        {/* Help Section */}
+        {renderHelpSection()}
 
-          {/* Algorithm Details */}
-          <div className="lg:col-span-2">
-            {selectedAlgorithm ? (
-              renderAlgorithmDetails(selectedAlgorithm)
-            ) : (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="bg-white rounded-xl shadow-lg p-12 text-center"
-              >
-                <div className="w-24 h-24 bg-gradient-to-r from-gray-100 to-gray-200 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <Brain className="w-12 h-12 text-gray-400" />
-                </div>
-                <h3 className="text-xl font-semibold text-gray-800 mb-4">
-                  Select an Algorithm
-                </h3>
-                <p className="text-gray-600 max-w-md mx-auto">
-                  Choose an algorithm from the left panel to explore its details, examples, 
-                  and interactive simulations.
-                </p>
-              </motion.div>
-            )}
-          </div>
+        {/* Algorithm Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          {algorithms.map((algorithm) => renderAlgorithmCard(algorithm))}
         </div>
+
+        {/* Selected Algorithm Details */}
+        {selectedAlgorithm && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bg-white rounded-xl shadow-lg p-8"
+          >
+            {renderAlgorithmDetails(selectedAlgorithm)}
+          </motion.div>
+        )}
       </div>
     </div>
   );

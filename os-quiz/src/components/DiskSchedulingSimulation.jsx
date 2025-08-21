@@ -336,8 +336,14 @@ const DiskSchedulingSimulation = () => {
     });
   };
 
-  const pauseGame = () => {
-    setIsPlaying(!isPlaying);
+
+
+  const togglePause = () => {
+    if (isPlaying) {
+      setIsPlaying(false);
+    } else {
+      setIsPlaying(true);
+    }
   };
 
   const resetGame = () => {
@@ -426,7 +432,7 @@ const DiskSchedulingSimulation = () => {
         </h2>
         <div className="flex space-x-4">
           <button
-            onClick={pauseGame}
+            onClick={togglePause}
             className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors"
           >
             {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5" />}

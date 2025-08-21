@@ -6,186 +6,388 @@ import {
   RotateCcw, 
   CheckCircle, 
   XCircle, 
-  AlertTriangle,
-  DollarSign,
-  Users,
-  Building,
-  TrendingUp,
-  Zap,
   Clock,
-  ArrowRight
+  Users,
+  Shield,
+  AlertTriangle,
+  Trophy,
+  Target,
+  Zap,
+  ArrowRight,
+  Home,
+  FileText,
+  HelpCircle,
+  Info,
+  Loader2,
+  Building
 } from 'lucide-react';
 
 const BankersAlgorithmSimulation = () => {
-  const [currentStep, setCurrentStep] = useState(0);
+  const [gameState, setGameState] = useState('setup'); // setup, playing, result
   const [isPlaying, setIsPlaying] = useState(false);
-  const [gameState, setGameState] = useState('setup'); // setup, playing, decision, result
-  const [currentRequest, setCurrentRequest] = useState(null);
-  const [safeSequence, setSafeSequence] = useState([]);
+  const [currentStep, setCurrentStep] = useState(0);
   const [score, setScore] = useState(0);
   const [xp, setXp] = useState(0);
   const [badges, setBadges] = useState([]);
+  const [showHelp, setShowHelp] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
 
-  // Sample data for Banker's Algorithm
-  const [systemState, setSystemState] = useState({
-    processes: [
-      { id: 'P0', name: 'Customer Alpha', max: [7, 5, 3], allocation: [0, 1, 0], need: [7, 4, 3], avatar: '👤' },
-      { id: 'P1', name: 'Customer Beta', max: [3, 2, 2], allocation: [2, 0, 0], need: [1, 2, 2], avatar: '👤' },
-      { id: 'P2', name: 'Customer Gamma', max: [9, 0, 2], allocation: [3, 0, 2], need: [6, 0, 0], avatar: '👤' }
-    ],
-    available: [3, 3, 2],
-    resources: ['💰', '💎', '🏆']
-  });
+  // Game configuration
+  const [numProcesses, setNumProcesses] = useState(5);
+  const [numResources, setNumResources] = useState(3);
+  const [timeQuantum, setTimeQuantum] = useState(2000);
 
+  // Process and resource data
+  const [processes, setProcesses] = useState([]);
+  const [resources, setResources] = useState([]);
+  const [allocation, setAllocation] = useState([]);
+  const [maxNeed, setMaxNeed] = useState([]);
+  const [available, setAvailable] = useState([]);
+  const [currentRequest, setCurrentRequest] = useState(null);
+  const [safeSequence, setSafeSequence] = useState([]);
+  const [isSafe, setIsSafe] = useState(true);
+
+  // Game history
   const [gameHistory, setGameHistory] = useState([]);
+  const [currentProcess, setCurrentProcess] = useState(null);
 
+  // Initialize game data
   useEffect(() => {
-    if (isPlaying && gameState === 'playing') {
-      const timer = setTimeout(() => {
-        generateRandomRequest();
-      }, 3000);
-      return () => clearTimeout(timer);
+    initializeGame();
+  }, [numProcesses, numResources]);
+
+  const initializeGame = () => {
+    try {
+      setIsLoading(true);
+      setError(null);
+      
+      // Generate random process data
+      const newProcesses = Array.from({ length: numProcesses }, (_, i) => ({
+        id: `P${i}`,
+        name: `Process ${i + 1}`,
+        status: 'waiting',
+        color: getProcessColor(i)
+      }));
+
+      const newResources = Array.from({ length: numResources }, (_, i) => ({
+        id: `R${i}`,
+        name: `Resource ${i + 1}`,
+        total: Math.floor(Math.random() * 10) + 5
+      }));
+
+      // Generate allocation matrix
+      const newAllocation = newProcesses.map(() => 
+        newResources.map(() => Math.floor(Math.random() * 3))
+      );
+
+      // Generate max need matrix
+      const newMaxNeed = newProcesses.map(() => 
+        newResources.map(() => Math.floor(Math.random() * 4) + 1)
+      );
+
+      // Calculate available resources
+      const newAvailable = newResources.map((resource, j) => {
+        const allocated = newAllocation.reduce((sum, row) => sum + row[j], 0);
+        return resource.total - allocated;
+      });
+
+      setProcesses(newProcesses);
+      setResources(newResources);
+      setAllocation(newAllocation);
+      setMaxNeed(newMaxNeed);
+      setAvailable(newAvailable);
+      setSafeSequence([]);
+      setIsSafe(true);
+      setCurrentRequest(null);
+      setGameHistory([]);
+      setCurrentProcess(null);
+      
+    } catch (err) {
+      setError('Failed to initialize game. Please try again.');
+      console.error('Game initialization error:', err);
+    } finally {
+      setIsLoading(false);
     }
-  }, [isPlaying, gameState]);
-
-  const generateRandomRequest = () => {
-    const availableProcesses = systemState.processes.filter(p => 
-      p.need.some((need, i) => need > 0 && systemState.available[i] >= need)
-    );
-    
-    if (availableProcesses.length === 0) {
-      endGame();
-      return;
-    }
-
-    const randomProcess = availableProcesses[Math.floor(Math.random() * availableProcesses.length)];
-    const resourceIndex = randomProcess.need.findIndex((need, i) => 
-      need > 0 && systemState.available[i] >= need
-    );
-    
-    const requestAmount = Math.min(
-      randomProcess.need[resourceIndex],
-      systemState.available[resourceIndex],
-      Math.floor(Math.random() * 3) + 1
-    );
-
-    setCurrentRequest({
-      process: randomProcess,
-      resource: resourceIndex,
-      amount: requestAmount
-    });
-    setGameState('decision');
   };
 
-  const handleDecision = (approved) => {
-    if (approved) {
-      // Simulate the allocation
-      const newState = { ...systemState };
-      const processIndex = newState.processes.findIndex(p => p.id === currentRequest.process.id);
-      
-      // Update allocation and need
-      newState.processes[processIndex].allocation[currentRequest.resource] += currentRequest.amount;
-      newState.processes[processIndex].need[currentRequest.resource] -= currentRequest.amount;
-      newState.available[currentRequest.resource] -= currentRequest.amount;
+  const getProcessColor = (index) => {
+    const colors = ['bg-blue-200', 'bg-green-200', 'bg-purple-200', 'bg-yellow-200', 'bg-pink-200', 'bg-indigo-200', 'bg-red-200', 'bg-orange-200'];
+    return colors[index % colors.length];
+  };
 
-      // Check if process can complete
-      if (newState.processes[processIndex].need.every(need => need === 0)) {
-        // Process completed, return resources
-        newState.available = newState.available.map((avail, i) => 
-          avail + newState.processes[processIndex].allocation[i]
-        );
-        newState.processes[processIndex].allocation = [0, 0, 0];
-        setSafeSequence(prev => [...prev, currentRequest.process.id]);
+  const calculateNeed = () => {
+    return maxNeed.map((row, i) => 
+      row.map((max, j) => Math.max(0, max - allocation[i][j]))
+    );
+  };
+
+  const checkSafeState = () => {
+    try {
+      const need = calculateNeed();
+      const work = [...available];
+      const finish = new Array(numProcesses).fill(false);
+      const sequence = [];
+
+      let count = 0;
+      while (count < numProcesses) {
+        let found = false;
+        for (let i = 0; i < numProcesses; i++) {
+          if (!finish[i] && need[i].every((n, j) => n <= work[j])) {
+            work.forEach((w, j) => work[j] = w + allocation[i][j]);
+            finish[i] = true;
+            sequence.push(i);
+            found = true;
+            count++;
+          }
+        }
+        if (!found) break;
       }
 
-      setSystemState(newState);
+      const safe = count === numProcesses;
+      setIsSafe(safe);
+      setSafeSequence(safe ? sequence : []);
+      return safe;
+    } catch (err) {
+      setError('Error checking safe state. Please try again.');
+      console.error('Safe state check error:', err);
+      return false;
+    }
+  };
+
+  const generateRequest = () => {
+    try {
+      const processIndex = Math.floor(Math.random() * numProcesses);
+      const resourceIndex = Math.floor(Math.random() * numResources);
+      const requestAmount = Math.floor(Math.random() * 2) + 1;
       
-      // Check if system is still safe
-      if (isSystemSafe(newState)) {
+      const need = calculateNeed();
+      if (requestAmount <= need[processIndex][resourceIndex] && requestAmount <= available[resourceIndex]) {
+        setCurrentRequest({
+          process: processIndex,
+          resource: resourceIndex,
+          amount: requestAmount
+        });
+        return true;
+      }
+      return false;
+    } catch (err) {
+      setError('Error generating request. Please try again.');
+      console.error('Request generation error:', err);
+      return false;
+    }
+  };
+
+  const handleRequest = (approve) => {
+    try {
+      if (!currentRequest) return;
+
+      const { process, resource, amount } = currentRequest;
+      let newIsSafe = true;
+
+      if (approve) {
+        // Temporarily allocate resources
+        const newAllocation = allocation.map(row => [...row]);
+        const newAvailable = [...available];
+        
+        newAllocation[process][resource] += amount;
+        newAvailable[resource] -= amount;
+
+        // Check if this leads to safe state
+        const tempAllocation = allocation;
+        const tempAvailable = available;
+        
+        setAllocation(newAllocation);
+        setAvailable(newAvailable);
+        
+        newIsSafe = checkSafeState();
+        
+        // Restore original state
+        setAllocation(tempAllocation);
+        setAvailable(tempAvailable);
+      }
+
+      // Record the decision
+      const decision = {
+        process: currentRequest.process,
+        resource: currentRequest.resource,
+        amount: currentRequest.amount,
+        approved: approve,
+        safe: newIsSafe,
+        timestamp: Date.now()
+      };
+
+      setGameHistory(prev => [...prev, decision]);
+
+      if (approve && newIsSafe) {
+        // Actually allocate resources
+        const newAllocation = allocation.map(row => [...row]);
+        const newAvailable = [...available];
+        
+        newAllocation[process][resource] += amount;
+        newAvailable[resource] -= amount;
+        
+        setAllocation(newAllocation);
+        setAvailable(newAvailable);
         setScore(prev => prev + 10);
         setXp(prev => prev + 5);
-        setGameHistory(prev => [...prev, { action: 'approved', success: true }]);
-        setGameState('playing');
-      } else {
-        // System became unsafe
-        setGameHistory(prev => [...prev, { action: 'approved', success: false }]);
-        setGameState('result');
+      } else if (approve && !newIsSafe) {
+        setScore(prev => Math.max(0, prev - 5));
+        setError('⚠️ Deadlock detected! Request denied to maintain system safety.');
+        setTimeout(() => setError(null), 3000);
       }
-    } else {
-      setGameHistory(prev => [...prev, { action: 'denied', success: true }]);
-      setGameState('playing');
-    }
-    
-    setCurrentRequest(null);
-  };
 
-  const isSystemSafe = (state) => {
-    const work = [...state.available];
-    const finish = new Array(state.processes.length).fill(false);
-    const safeSeq = [];
-    
-    let count = 0;
-    while (count < state.processes.length) {
-      let found = false;
-      for (let i = 0; i < state.processes.length; i++) {
-        if (!finish[i] && state.processes[i].need.every((need, j) => need <= work[j])) {
-          work.forEach((w, j) => work[j] = w + state.processes[i].allocation[j]);
-          finish[i] = true;
-          safeSeq.push(state.processes[i].id);
-          found = true;
-          count++;
-        }
-      }
-      if (!found) return false;
+      setCurrentRequest(null);
+      checkSafeState();
+      
+    } catch (err) {
+      setError('Error processing request. Please try again.');
+      console.error('Request processing error:', err);
     }
-    return true;
   };
 
   const startGame = () => {
-    setGameState('playing');
-    setIsPlaying(true);
-    setScore(0);
-    setXp(0);
-    setSafeSequence([]);
-    setGameHistory([]);
+    try {
+      setGameState('playing');
+      setIsPlaying(true);
+      setCurrentStep(0);
+      setScore(0);
+      setXp(0);
+      setGameHistory([]);
+      setCurrentProcess(null);
+      setError(null);
+      
+      // Reset processes
+      setProcesses(prev => prev.map(p => ({ ...p, status: 'waiting' })));
+      
+      // Check initial safe state
+      checkSafeState();
+      
+    } catch (err) {
+      setError('Failed to start game. Please try again.');
+      console.error('Game start error:', err);
+    }
   };
 
-  const pauseGame = () => {
-    setIsPlaying(false);
+
+
+  const togglePause = () => {
+    if (isPlaying) {
+      setIsPlaying(false);
+    } else {
+      setIsPlaying(true);
+    }
   };
 
   const resetGame = () => {
-    setGameState('setup');
-    setIsPlaying(false);
-    setCurrentStep(0);
-    setCurrentRequest(null);
-    setSafeSequence([]);
-    setScore(0);
-    setXp(0);
-    setGameHistory([]);
-    setSystemState({
-      processes: [
-        { id: 'P0', name: 'Customer Alpha', max: [7, 5, 3], allocation: [0, 1, 0], need: [7, 4, 3], avatar: '👤' },
-        { id: 'P1', name: 'Customer Beta', max: [3, 2, 2], allocation: [2, 0, 0], need: [1, 2, 2], avatar: '👤' },
-        { id: 'P2', name: 'Customer Gamma', max: [9, 0, 2], allocation: [3, 0, 2], need: [6, 0, 0], avatar: '👤' }
-      ],
-      available: [3, 3, 2],
-      resources: ['💰', '💎', '🏆']
-    });
+    try {
+      setGameState('setup');
+      setIsPlaying(false);
+      setCurrentStep(0);
+      setCurrentProcess(null);
+      setGameHistory([]);
+      setScore(0);
+      setXp(0);
+      setError(null);
+      initializeGame();
+    } catch (err) {
+      setError('Failed to reset game. Please try again.');
+      console.error('Game reset error:', err);
+    }
   };
 
   const endGame = () => {
     setIsPlaying(false);
     setGameState('result');
     
-    // Award XP and badges based on performance
+    // Award badges based on performance
+    if (score > 80) {
+      setBadges(prev => [...prev, '🏆 Banker Master']);
+    }
     if (score > 50) {
-      setBadges(prev => [...prev, '🏆 Safe State Guardian']);
+      setBadges(prev => [...prev, '💎 Safe State Guardian']);
     }
     if (score > 30) {
-      setBadges(prev => [...prev, '💎 Resource Manager']);
+      setBadges(prev => [...prev, '🛡️ Deadlock Defender']);
     }
   };
+
+  // Game loop
+  useEffect(() => {
+    if (isPlaying && gameState === 'playing') {
+      const timer = setTimeout(() => {
+        if (currentStep < 20) { // Limit game to 20 steps
+          setCurrentStep(prev => prev + 1);
+          
+          // Generate new request every few steps
+          if (currentStep % 3 === 0) {
+            generateRequest();
+          }
+        } else {
+          endGame();
+        }
+      }, timeQuantum);
+      
+      return () => clearTimeout(timer);
+    }
+  }, [isPlaying, gameState, currentStep, timeQuantum]);
+
+  const renderHelpSection = () => (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 p-6 rounded-xl mb-6"
+    >
+      <div className="flex items-center justify-between mb-4">
+        <h3 className="text-xl font-bold text-blue-800 flex items-center">
+          <HelpCircle className="w-6 h-6 mr-2" />
+          How to Play Banker's Algorithm
+        </h3>
+        <button
+          onClick={() => setShowHelp(!showHelp)}
+          className="text-blue-600 hover:text-blue-800 transition-colors"
+        >
+          {showHelp ? 'Hide' : 'Show'} Details
+        </button>
+      </div>
+      
+      {showHelp && (
+        <motion.div
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: 'auto' }}
+          className="space-y-4"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-white p-4 rounded-lg border border-blue-200">
+              <h4 className="font-semibold text-blue-800 mb-2">🎯 Objective:</h4>
+              <p className="text-sm text-blue-700">
+                Manage resource allocation to prevent deadlock while maximizing system efficiency.
+              </p>
+            </div>
+            
+            <div className="bg-white p-4 rounded-lg border border-blue-200">
+              <h4 className="font-semibold text-blue-800 mb-2">⚡ Scoring:</h4>
+              <ul className="text-sm text-blue-700 space-y-1">
+                <li>• +10 points for safe allocation</li>
+                <li>• -5 points for unsafe allocation</li>
+                <li>• Bonus for maintaining safe state</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="bg-white p-4 rounded-lg border border-blue-200">
+            <h4 className="font-semibold text-blue-800 mb-2">💡 Strategy Tips:</h4>
+            <ul className="text-sm text-blue-700 space-y-1">
+              <li>• Always check if allocation leads to safe state</li>
+              <li>• Monitor available resources carefully</li>
+              <li>• Consider future resource needs of processes</li>
+              <li>• Balance between efficiency and safety</li>
+            </ul>
+          </div>
+        </motion.div>
+      )}
+    </motion.div>
+  );
 
   const renderSetupScreen = () => (
     <motion.div
@@ -194,7 +396,7 @@ const BankersAlgorithmSimulation = () => {
       className="text-center space-y-6"
     >
       <div className="w-32 h-32 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
-        <Building className="w-16 h-16 text-white" />
+        <Home className="w-16 h-16 text-white" />
       </div>
       
       <h2 className="text-3xl font-bold text-gray-800">
@@ -243,11 +445,15 @@ const BankersAlgorithmSimulation = () => {
       {/* Game Controls */}
       <div className="flex justify-center space-x-4">
         <button
-          onClick={pauseGame}
+          onClick={togglePause}
           className="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg flex items-center space-x-2"
         >
-          <Pause className="w-4 h-4" />
-          <span>Pause</span>
+          {isPlaying ? (
+            <Pause className="w-4 h-4" />
+          ) : (
+            <Play className="w-4 h-4" />
+          )}
+          <span>{isPlaying ? 'Pause' : 'Resume'}</span>
         </button>
         <button
           onClick={resetGame}
@@ -289,7 +495,7 @@ const BankersAlgorithmSimulation = () => {
               </tr>
             </thead>
             <tbody>
-              {systemState.processes.map((process, index) => (
+              {processes.map((process, index) => (
                 <motion.tr
                   key={process.id}
                   initial={{ opacity: 0, x: -20 }}
@@ -308,34 +514,34 @@ const BankersAlgorithmSimulation = () => {
                   </td>
                   <td className="text-center py-3 px-4">
                     <div className="flex justify-center space-x-1">
-                      {process.max.map((max, i) => (
-                        <span key={i} className="text-lg">{systemState.resources[i]}</span>
+                      {maxNeed[index].map((max, i) => (
+                        <span key={i} className="text-lg">{resources[i].name}</span>
                       ))}
-                      <span className="text-gray-600 ml-2">{process.max.join(' ')}</span>
+                      <span className="text-gray-600 ml-2">{maxNeed[index].join(' ')}</span>
                     </div>
                   </td>
                   <td className="text-center py-3 px-4">
                     <div className="flex justify-center space-x-1">
-                      {process.allocation.map((alloc, i) => (
-                        <span key={i} className="text-lg">{systemState.resources[i]}</span>
+                      {allocation[index].map((alloc, i) => (
+                        <span key={i} className="text-lg">{resources[i].name}</span>
                       ))}
-                      <span className="text-gray-600 ml-2">{process.allocation.join(' ')}</span>
+                      <span className="text-gray-600 ml-2">{allocation[index].join(' ')}</span>
                     </div>
                   </td>
                   <td className="text-center py-3 px-4">
                     <div className="flex justify-center space-x-1">
-                      {process.need.map((need, i) => (
+                      {calculateNeed()[index].map((need, i) => (
                         <span key={i} className={`text-lg ${need === 0 ? 'opacity-30' : ''}`}>
-                          {systemState.resources[i]}
+                          {resources[i].name}
                         </span>
                       ))}
-                      <span className={`ml-2 ${process.need.every(n => n === 0) ? 'text-green-600 font-semibold' : 'text-gray-600'}`}>
-                        {process.need.join(' ')}
+                      <span className={`ml-2 ${calculateNeed()[index].every(n => n === 0) ? 'text-green-600 font-semibold' : 'text-gray-600'}`}>
+                        {calculateNeed()[index].join(' ')}
                       </span>
                     </div>
                   </td>
                   <td className="text-center py-3 px-4">
-                    {process.need.every(need => need === 0) ? (
+                    {calculateNeed()[index].every(need => need === 0) ? (
                       <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
                         <CheckCircle className="w-3 h-3 mr-1" />
                         Complete
@@ -357,9 +563,9 @@ const BankersAlgorithmSimulation = () => {
         <div className="mt-6 p-4 bg-blue-50 rounded-lg">
           <h4 className="font-semibold text-blue-800 mb-2">Available Resources</h4>
           <div className="flex justify-center space-x-4">
-            {systemState.available.map((amount, index) => (
+            {available.map((amount, index) => (
               <div key={index} className="text-center">
-                <div className="text-2xl mb-1">{systemState.resources[index]}</div>
+                <div className="text-2xl mb-1">{resources[index].name}</div>
                 <div className="text-lg font-bold text-blue-600">{amount}</div>
               </div>
             ))}
@@ -374,7 +580,7 @@ const BankersAlgorithmSimulation = () => {
               {safeSequence.map((processId, index) => (
                 <React.Fragment key={processId}>
                   <span className="px-3 py-1 bg-green-200 text-green-800 rounded-full font-medium">
-                    {processId}
+                    {processes[processId].id}
                   </span>
                   {index < safeSequence.length - 1 && (
                     <ArrowRight className="w-4 h-4 text-green-600" />
@@ -403,10 +609,10 @@ const BankersAlgorithmSimulation = () => {
       </h3>
       
       <div className="bg-yellow-50 border-2 border-yellow-300 p-6 rounded-xl max-w-md mx-auto">
-        <div className="text-6xl mb-4">{currentRequest?.process.avatar}</div>
+        <div className="text-6xl mb-4">{processes[currentRequest?.process]?.avatar}</div>
         <p className="text-lg text-gray-700 mb-4">
-          <strong>{currentRequest?.process.name}</strong> is requesting{' '}
-          <span className="text-2xl">{systemState.resources[currentRequest?.resource]}</span>
+          <strong>{processes[currentRequest?.process]?.name}</strong> is requesting{' '}
+          <span className="text-2xl">{resources[currentRequest?.resource]?.name}</span>
           <span className="text-xl font-bold text-yellow-600">
             {currentRequest?.amount}
           </span>
@@ -420,7 +626,7 @@ const BankersAlgorithmSimulation = () => {
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          onClick={() => handleDecision(true)}
+          onClick={() => handleRequest(true)}
           className="bg-green-500 hover:bg-green-600 text-white px-8 py-3 rounded-lg text-lg font-semibold flex items-center space-x-2"
         >
           <CheckCircle className="w-5 h-5" />
@@ -430,7 +636,7 @@ const BankersAlgorithmSimulation = () => {
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          onClick={() => handleDecision(false)}
+          onClick={() => handleRequest(false)}
           className="bg-red-500 hover:bg-red-600 text-white px-8 py-3 rounded-lg text-lg font-semibold flex items-center space-x-2"
         >
           <XCircle className="w-5 h-5" />
@@ -441,7 +647,7 @@ const BankersAlgorithmSimulation = () => {
   );
 
   const renderResultScreen = () => {
-    const isSuccess = gameHistory.length > 0 && gameHistory[gameHistory.length - 1].success;
+    const isSuccess = gameHistory.length > 0 && gameHistory[gameHistory.length - 1].safe;
     
     return (
       <motion.div
@@ -519,22 +725,52 @@ const BankersAlgorithmSimulation = () => {
           className="text-center mb-8"
         >
           <h1 className="text-4xl font-bold text-gray-800 mb-4">
-            🎮 Banker's Algorithm Simulation
+            🏦 Banker's Algorithm Simulation
           </h1>
           <p className="text-xl text-gray-600">
             Manage resource allocation and avoid deadlock in this interactive simulation
           </p>
         </motion.div>
 
+        {/* Help Section */}
+        {renderHelpSection()}
+
+        {/* Error Display */}
+        {error && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bg-red-50 border-2 border-red-200 p-4 rounded-xl mb-6"
+          >
+            <div className="flex items-center">
+              <AlertTriangle className="w-5 h-5 text-red-500 mr-2" />
+              <span className="text-red-700 font-medium">{error}</span>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Loading State */}
+        {isLoading && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="bg-blue-50 border-2 border-blue-200 p-6 rounded-xl mb-6 text-center"
+          >
+            <Loader2 className="w-8 h-8 text-blue-500 animate-spin mx-auto mb-2" />
+            <p className="text-blue-700">Initializing game...</p>
+          </motion.div>
+        )}
+
         {/* Game Content */}
-        <div className="bg-white rounded-2xl shadow-xl p-8">
-          <AnimatePresence mode="wait">
-            {gameState === 'setup' && renderSetupScreen()}
-            {gameState === 'playing' && renderGameScreen()}
-            {gameState === 'decision' && renderDecisionScreen()}
-            {gameState === 'result' && renderResultScreen()}
-          </AnimatePresence>
-        </div>
+        {!isLoading && (
+          <div className="bg-white rounded-2xl shadow-xl p-8">
+            <AnimatePresence mode="wait">
+              {gameState === 'setup' && renderSetupScreen()}
+              {gameState === 'playing' && renderGameScreen()}
+              {gameState === 'result' && renderResultScreen()}
+            </AnimatePresence>
+          </div>
+        )}
       </div>
     </div>
   );
