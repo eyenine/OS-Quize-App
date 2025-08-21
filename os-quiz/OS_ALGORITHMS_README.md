@@ -184,3 +184,4 @@ Added to main navigation bar with Brain icon and "Algorithms" label.
 The OS Algorithms feature represents a significant enhancement to the OS Quiz App, providing students with comprehensive, interactive learning experiences for fundamental operating system concepts. The combination of theoretical explanations, practical examples, and hands-on simulations creates an engaging and effective learning environment.
 
 This feature demonstrates the app's commitment to modern educational technology and provides a foundation for future algorithm additions and enhancements.
+

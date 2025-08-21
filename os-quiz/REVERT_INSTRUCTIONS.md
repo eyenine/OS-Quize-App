@@ -34,3 +34,4 @@ git checkout HEAD -- src/pages/EnhancedQuizMode.jsx
 
 You can always go back to the previous design using any of the methods above!
 
+
