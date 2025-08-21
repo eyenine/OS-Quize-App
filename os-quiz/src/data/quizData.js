@@ -5158,6 +5158,2038 @@ export const quizData = [
       explanation: "🎯 The ultimate goal of deadlock handling is to balance prevention and performance. While preventing deadlocks is important for system reliability, it shouldn't come at the cost of significantly reduced system performance or resource utilization.",
       emojis: ["🎯"],
       xp: 20
+    },
+    // Multithreading Questions - Section 1: Threads Basics
+    {
+      id: 323,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "What is a thread in an operating system?",
+      options: [
+        "A mini-process within a process",
+        "A separate process",
+        "A CPU core",
+        "An operating system service"
+      ],
+      answer: "A mini-process within a process",
+      explanation: "A thread is the smallest unit of execution within a process. It has its own PC, registers, and stack but shares the process resources.",
+      emojis: ["🧵"],
+      xp: 10
+    },
+    {
+      id: 324,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "Threads are often called lightweight processes because:",
+      options: [
+        "They consume more resources than processes",
+        "They share resources with their parent process",
+        "They do not execute independently",
+        "They cannot run on multiple CPUs"
+      ],
+      answer: "They share resources with their parent process",
+      explanation: "Threads share code, data, and OS resources with their parent process, making them lighter than full processes.",
+      emojis: ["⚖️"],
+      xp: 10
+    },
+    {
+      id: 325,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "Which of the following is NOT shared among threads of the same process?",
+      options: [
+        "Code",
+        "Data",
+        "Program Counter",
+        "Open files"
+      ],
+      answer: "Program Counter",
+      explanation: "Each thread has its own program counter, register set, and stack; only code, data, and OS resources are shared.",
+      emojis: ["🔒"],
+      xp: 10
+    },
+    {
+      id: 326,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "In MS Word, which of the following tasks might be handled by separate threads?",
+      options: [
+        "Typing, spell-check, auto-save",
+        "Printing only",
+        "Keyboard driver",
+        "OS kernel scheduling"
+      ],
+      answer: "Typing, spell-check, auto-save",
+      explanation: "Threads can handle multiple tasks simultaneously within a single process like typing, spell-checking, and auto-saving.",
+      emojis: ["📝"],
+      xp: 10
+    },
+    {
+      id: 327,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "Analogy: In a restaurant, threads are like:",
+      options: [
+        "Ingredients",
+        "Chefs",
+        "Kitchen",
+        "Menu"
+      ],
+      answer: "Chefs",
+      explanation: "Threads are like chefs, each with their own stack and registers, sharing common resources like kitchen and ingredients.",
+      emojis: ["👨‍🍳"],
+      xp: 10
+    },
+    // Multithreading Questions - Section 2: Thread Components
+    {
+      id: 328,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "Which component of a thread stores local variables and function calls?",
+      options: [
+        "Program Counter",
+        "Register Set",
+        "Stack",
+        "Heap"
+      ],
+      answer: "Stack",
+      explanation: "The stack stores local variables and function calls for each thread.",
+      emojis: ["📚"],
+      xp: 10
+    },
+    {
+      id: 329,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "What does the program counter (PC) in a thread indicate?",
+      options: [
+        "Memory location of process code",
+        "Current instruction being executed",
+        "Shared resource location",
+        "Number of threads in the process"
+      ],
+      answer: "Current instruction being executed",
+      explanation: "PC points to the next instruction that the thread will execute.",
+      emojis: ["📍"],
+      xp: 10
+    },
+    {
+      id: 330,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "Registers in a thread are used for:",
+      options: [
+        "Storing permanent data",
+        "Storing temporary data during execution",
+        "Managing shared resources",
+        "Communicating with other processes"
+      ],
+      answer: "Storing temporary data during execution",
+      explanation: "Registers are temporary storage used during the execution of thread instructions.",
+      emojis: ["💾"],
+      xp: 10
+    },
+    {
+      id: 331,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "Mnemonic T-S-P stands for:",
+      options: [
+        "Thread ID, Stack, Program Counter",
+        "Thread Stack Pointer",
+        "Thread System Process",
+        "Task Scheduler Process"
+      ],
+      answer: "Thread ID, Stack, Program Counter",
+      explanation: "T-S-P reminds us that each thread has a Thread ID, Stack, and Program Counter.",
+      emojis: ["🧠"],
+      xp: 10
+    },
+    {
+      id: 332,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "Threads share which of the following by default?",
+      options: [
+        "Stack",
+        "Registers",
+        "Code and data",
+        "Program Counter"
+      ],
+      answer: "Code and data",
+      explanation: "Threads share the code and data of the parent process; stack, registers, and PC are private.",
+      emojis: ["🤝"],
+      xp: 10
+    },
+    // Multithreading Questions - Section 3: Types of Threads
+    {
+      id: 333,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "User-Level Threads (ULT) are managed by:",
+      options: [
+        "OS kernel",
+        "CPU",
+        "User-level libraries",
+        "File system"
+      ],
+      answer: "User-level libraries",
+      explanation: "ULT are managed by libraries in the user space without kernel involvement.",
+      emojis: ["👤"],
+      xp: 15
+    },
+    {
+      id: 334,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Kernel-Level Threads (KLT) have the advantage of:",
+      options: [
+        "Fast context switching",
+        "True parallel execution",
+        "No memory usage",
+        "OS unawareness"
+      ],
+      answer: "True parallel execution",
+      explanation: "KLT are managed by the OS and can run on multiple CPUs simultaneously.",
+      emojis: ["⚡"],
+      xp: 15
+    },
+    {
+      id: 335,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "A major disadvantage of ULT is:",
+      options: [
+        "Fast switching",
+        "All threads block if one thread blocks",
+        "High resource usage",
+        "OS-controlled scheduling"
+      ],
+      answer: "All threads block if one thread blocks",
+      explanation: "In ULT, if one thread performs a blocking operation, the entire process is blocked.",
+      emojis: ["🚫"],
+      xp: 15
+    },
+    {
+      id: 336,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which type of thread can fully utilize multiple cores?",
+      options: [
+        "User-Level Thread",
+        "Kernel-Level Thread",
+        "Hybrid Thread",
+        "None"
+      ],
+      answer: "Kernel-Level Thread",
+      explanation: "KLT can run in true parallelism on multi-core systems.",
+      emojis: ["🖥️"],
+      xp: 15
+    },
+    {
+      id: 337,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Example of a Kernel-Level Thread:",
+      options: [
+        "POSIX ULT",
+        "Mach C-thread",
+        "Java Thread",
+        "Application loop"
+      ],
+      answer: "Java Thread",
+      explanation: "Java threads are managed by the OS kernel.",
+      emojis: ["☕"],
+      xp: 15
+    },
+    // Multithreading Questions - Section 4: Thread vs Process
+    {
+      id: 338,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which is cheaper to create and manage?",
+      options: [
+        "Process",
+        "Thread",
+        "Both same",
+        "Kernel"
+      ],
+      answer: "Thread",
+      explanation: "Threads share resources, so creating threads is faster and consumes fewer resources than creating a process.",
+      emojis: ["💰"],
+      xp: 15
+    },
+    {
+      id: 339,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Threads improve system responsiveness because:",
+      options: [
+        "Multiple threads can perform tasks simultaneously",
+        "Threads are slower than processes",
+        "Threads block the CPU",
+        "Only one thread runs at a time"
+      ],
+      answer: "Multiple threads can perform tasks simultaneously",
+      explanation: "Threads allow concurrent execution, so the program remains responsive even during blocking tasks.",
+      emojis: ["⚡"],
+      xp: 15
+    },
+    {
+      id: 340,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which of the following is a benefit of threads?",
+      options: [
+        "Higher throughput",
+        "Complex communication",
+        "Slower context switching",
+        "Isolated memory"
+      ],
+      answer: "Higher throughput",
+      explanation: "Threads complete more jobs in less time due to sharing memory and faster switching.",
+      emojis: ["📈"],
+      xp: 15
+    },
+    {
+      id: 341,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Shared memory among threads reduces the need for:",
+      options: [
+        "CPU",
+        "Inter-process communication",
+        "Program counters",
+        "Stacks"
+      ],
+      answer: "Inter-process communication",
+      explanation: "Threads share the same address space, so communication is faster without IPC mechanisms.",
+      emojis: ["💬"],
+      xp: 15
+    },
+    {
+      id: 342,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which is TRUE regarding thread-based multitasking?",
+      options: [
+        "Threads have separate memory spaces",
+        "Threads require IPC for communication",
+        "Threads share memory and resources",
+        "Threads cannot be scheduled"
+      ],
+      answer: "Threads share memory and resources",
+      explanation: "Threads share memory, making thread-based multitasking lightweight and faster for communication.",
+      emojis: ["🔄"],
+      xp: 15
+    },
+    // Multithreading Questions - Section 5: Multithreading Models
+    {
+      id: 343,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "In Many-to-One model:",
+      options: [
+        "Many kernel threads → 1 user thread",
+        "Many user threads → 1 kernel thread",
+        "1 user thread → 1 kernel thread",
+        "Threads are unmanaged"
+      ],
+      answer: "Many user threads → 1 kernel thread",
+      explanation: "Many-to-One maps multiple user threads to a single kernel thread, simple but blocks if one thread blocks.",
+      emojis: ["🔗"],
+      xp: 15
+    },
+    {
+      id: 344,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which multithreading model allows true parallelism on multiprocessors?",
+      options: [
+        "Many-to-One",
+        "One-to-One",
+        "User-Level Threads",
+        "None"
+      ],
+      answer: "One-to-One",
+      explanation: "One-to-One maps each user thread to a kernel thread, allowing multiple threads to run simultaneously on different CPUs.",
+      emojis: ["⚡"],
+      xp: 15
+    },
+    {
+      id: 345,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Many-to-Many model is:",
+      options: [
+        "Simple to implement",
+        "Flexible and scalable",
+        "Unable to avoid blocking",
+        "OS unrecognized"
+      ],
+      answer: "Flexible and scalable",
+      explanation: "Many-to-Many model allows flexible mapping of user threads to kernel threads and supports multiprocessors efficiently.",
+      emojis: ["🎯"],
+      xp: 15
+    },
+    {
+      id: 346,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Analogy: Many-to-One threading is like:",
+      options: [
+        "Students reporting directly to teacher",
+        "Students reporting through one class rep",
+        "Teacher cooking meals",
+        "None"
+      ],
+      answer: "Students reporting through one class rep",
+      explanation: "All communication goes through a single representative; blocking affects all threads.",
+      emojis: ["👥"],
+      xp: 15
+    },
+    {
+      id: 347,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which model is most complex to implement?",
+      options: [
+        "Many-to-One",
+        "One-to-One",
+        "Many-to-Many",
+        "None"
+      ],
+      answer: "Many-to-Many",
+      explanation: "Many-to-Many allows flexible mapping but requires complex scheduling and management.",
+      emojis: ["🧩"],
+      xp: 15
+    },
+    // Multithreading Questions - Section 6: Benefits of Threads
+    {
+      id: 348,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which of the following is a benefit of threads?",
+      options: [
+        "Reduced responsiveness",
+        "Increased context switching overhead",
+        "Resource sharing",
+        "Higher memory usage"
+      ],
+      answer: "Resource sharing",
+      explanation: "Threads share memory and resources of their process, making communication and resource utilization more efficient.",
+      emojis: ["💎"],
+      xp: 15
+    },
+    {
+      id: 349,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Why are threads more responsive?",
+      options: [
+        "They block the process",
+        "They allow one thread to execute while others wait",
+        "They avoid CPU scheduling",
+        "They do not share resources"
+      ],
+      answer: "They allow one thread to execute while others wait",
+      explanation: "Threads allow parts of a program to continue working even if other threads are blocked or performing long tasks.",
+      emojis: ["⚡"],
+      xp: 15
+    },
+    {
+      id: 350,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Thread context switching is cheaper than process switching because:",
+      options: [
+        "Threads do not require saving memory state",
+        "Threads have no registers",
+        "Processes share memory",
+        "Threads cannot be preempted"
+      ],
+      answer: "Threads do not require saving memory state",
+      explanation: "Threads share memory, so context switch only saves PC, registers, and stack, unlike full process context.",
+      emojis: ["💰"],
+      xp: 15
+    },
+    {
+      id: 351,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Threads improve multiprocessor usage because:",
+      options: [
+        "They block all CPUs",
+        "Multiple threads can run on multiple cores simultaneously",
+        "They reduce CPU usage",
+        "Only one thread runs per process"
+      ],
+      answer: "Multiple threads can run on multiple cores simultaneously",
+      explanation: "Threads allow parallel execution across multiple CPUs, improving system throughput.",
+      emojis: ["🖥️"],
+      xp: 15
+    },
+    {
+      id: 352,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which of the following is easier with threads than processes?",
+      options: [
+        "Memory isolation",
+        "Inter-thread communication",
+        "Process creation",
+        "Kernel management"
+      ],
+      answer: "Inter-thread communication",
+      explanation: "Threads share memory, so communication is faster and easier compared to inter-process communication.",
+      emojis: ["💬"],
+      xp: 15
+    },
+    // Multithreading Questions - Section 7: RPC Concepts & Types
+    {
+      id: 353,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "RPC allows:",
+      options: [
+        "Local function calls only",
+        "Remote procedure calls as if they were local",
+        "Direct CPU execution",
+        "Kernel thread management"
+      ],
+      answer: "Remote procedure calls as if they were local",
+      explanation: "RPC abstracts network communication, making remote calls appear like local calls.",
+      emojis: ["🌐"],
+      xp: 15
+    },
+    {
+      id: 354,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "First step in RPC:",
+      options: [
+        "Execution on server",
+        "Client stub is called with parameters",
+        "Marshalling",
+        "Results returned"
+      ],
+      answer: "Client stub is called with parameters",
+      explanation: "Client stub is invoked just like a local function call.",
+      emojis: ["📞"],
+      xp: 15
+    },
+    {
+      id: 355,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Marshalling in RPC refers to:",
+      options: [
+        "Executing the server procedure",
+        "Converting and packing parameters into a message",
+        "Scheduling threads",
+        "Storing stack"
+      ],
+      answer: "Converting and packing parameters into a message",
+      explanation: "Marshalling prepares the data for transmission over the network.",
+      emojis: ["📦"],
+      xp: 15
+    },
+    {
+      id: 356,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Server stub in RPC:",
+      options: [
+        "Packs client data",
+        "Unpacks data and calls actual procedure",
+        "Manages threads",
+        "Blocks CPU"
+      ],
+      answer: "Unpacks data and calls actual procedure",
+      explanation: "Server stub receives, unpacks, and executes the requested procedure.",
+      emojis: ["🖥️"],
+      xp: 15
+    },
+    {
+      id: 357,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Types of RPC include:",
+      options: [
+        "Callback, Broadcast, Batch-mode",
+        "Kernel, User, Hybrid",
+        "Process, Thread, Stack",
+        "Many-to-One, One-to-One"
+      ],
+      answer: "Callback, Broadcast, Batch-mode",
+      explanation: "These RPC types manage communication differently depending on the application needs.",
+      emojis: ["🔧"],
+      xp: 15
+    },
+    // Multithreading Questions - Section 8: Scenario-Based & Advanced
+    {
+      id: 358,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 3,
+      question: "YouTube app threads: Which thread handles buffering?",
+      options: [
+        "UI thread",
+        "Buffering thread",
+        "Ads thread",
+        "Main process"
+      ],
+      answer: "Buffering thread",
+      explanation: "Buffering requires a separate thread to run concurrently with UI and other tasks.",
+      emojis: ["📺"],
+      xp: 20
+    },
+    {
+      id: 359,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 3,
+      question: "If one thread crashes in a ULT:",
+      options: [
+        "Only that thread stops",
+        "Entire process may stop",
+        "Other processes stop",
+        "Kernel stops"
+      ],
+      answer: "Entire process may stop",
+      explanation: "In User-Level Threads, all threads share the process context, so one blocked thread affects all.",
+      emojis: ["💥"],
+      xp: 20
+    },
+    {
+      id: 360,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 3,
+      question: "In KLT, if one thread blocks:",
+      options: [
+        "All threads block",
+        "Other threads continue",
+        "Process terminates",
+        "CPU halts"
+      ],
+      answer: "Other threads continue",
+      explanation: "Kernel threads allow other threads to continue execution even if one is blocked.",
+      emojis: ["✅"],
+      xp: 20
+    },
+    {
+      id: 361,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 3,
+      question: "Scenario: A web browser with multiple tabs is an example of:",
+      options: [
+        "Process-based multitasking",
+        "Thread-based multitasking",
+        "Kernel threads only",
+        "Single-threaded"
+      ],
+      answer: "Thread-based multitasking",
+      explanation: "Each tab is typically a thread within the same browser process sharing resources.",
+      emojis: ["🌐"],
+      xp: 20
+    },
+    {
+      id: 362,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 3,
+      question: "Which thread component stores local variables and function calls?",
+      options: [
+        "Stack",
+        "Program Counter",
+        "Register set",
+        "Kernel"
+      ],
+      answer: "Stack",
+      explanation: "Each thread has its own stack for local storage.",
+      emojis: ["📚"],
+      xp: 20
+    },
+    {
+      id: 363,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 3,
+      question: "Thread mnemonic 'T-S-P' refers to:",
+      options: [
+        "Thread ID, Stack, Program Counter",
+        "Thread, Semaphore, Process",
+        "Task, Scheduling, Priority",
+        "Threading, System, Performance"
+      ],
+      answer: "Thread ID, Stack, Program Counter",
+      explanation: "Helps remember the key components of a thread.",
+      emojis: ["🧠"],
+      xp: 20
+    },
+    {
+      id: 364,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 3,
+      question: "True about multithreading benefits:",
+      options: [
+        "Threads reduce resource usage, improve concurrency, faster communication",
+        "Threads increase memory usage",
+        "Threads block the OS",
+        "Threads cannot run in parallel"
+      ],
+      answer: "Threads reduce resource usage, improve concurrency, faster communication",
+      explanation: "Multithreading improves system efficiency in multiple dimensions.",
+      emojis: ["📈"],
+      xp: 20
+    },
+    {
+      id: 365,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 3,
+      question: "RPC scenario: A client sends a request to multiple servers simultaneously. This is:",
+      options: [
+        "Callback RPC",
+        "Broadcast RPC",
+        "Batch-mode RPC",
+        "One-to-One RPC"
+      ],
+      answer: "Broadcast RPC",
+      explanation: "Broadcast RPC sends a request to all servers on the network.",
+      emojis: ["📡"],
+      xp: 20
+    },
+    {
+      id: 366,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 3,
+      question: "A program groups multiple remote requests into one to reduce overhead. This is:",
+      options: [
+        "Callback RPC",
+        "Broadcast RPC",
+        "Batch-mode RPC",
+        "Thread-based RPC"
+      ],
+      answer: "Batch-mode RPC",
+      explanation: "Batch-mode combines requests to minimize network communication.",
+      emojis: ["📦"],
+      xp: 20
+    },
+    {
+      id: 367,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 3,
+      question: "'THREAD = Tasks Running Happily, Efficiently And Dynamically' is a mnemonic for:",
+      options: [
+        "User-level threads",
+        "Components of threads",
+        "Benefits of threads",
+        "Kernel threads"
+      ],
+      answer: "Benefits of threads",
+      explanation: "The mnemonic highlights the advantages of multithreading.",
+      emojis: ["🎯"],
+      xp: 20
+    },
+    {
+      id: 368,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 3,
+      question: "Threads vs Processes: Which is suitable for lightweight, high-throughput tasks?",
+      options: [
+        "Process",
+        "Thread",
+        "Kernel thread only",
+        "None"
+      ],
+      answer: "Thread",
+      explanation: "Threads are lighter and more efficient for tasks requiring high concurrency.",
+      emojis: ["⚡"],
+      xp: 20
+    },
+    {
+      id: 369,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 3,
+      question: "RPC makes distributed calls appear local. True or False?",
+      options: [
+        "True",
+        "False"
+      ],
+      answer: "True",
+      explanation: "RPC abstracts network communication, providing transparency.",
+      emojis: ["✅"],
+      xp: 20
+    },
+    {
+      id: 370,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 3,
+      question: "ULT vs KLT: Which is portable across OSs?",
+      options: [
+        "ULT",
+        "KLT",
+        "Both same",
+        "None"
+      ],
+      answer: "ULT",
+      explanation: "User-Level Threads are managed by libraries, making them highly portable.",
+      emojis: ["🌍"],
+      xp: 20
+    },
+    {
+      id: 371,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 3,
+      question: "Which multithreading model provides true parallelism with high kernel overhead?",
+      options: [
+        "Many-to-One",
+        "One-to-One",
+        "Many-to-Many",
+        "Single-thread"
+      ],
+      answer: "One-to-One",
+      explanation: "One-to-One allows each thread to run independently but uses more kernel resources.",
+      emojis: ["⚖️"],
+      xp: 20
+    },
+    {
+      id: 372,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 3,
+      question: "Scenario: A multi-threaded server continues processing requests even if one thread is blocked. Which model is likely used?",
+      options: [
+        "Many-to-One",
+        "One-to-One or Many-to-Many",
+        "Single-thread",
+        "User-level thread only"
+      ],
+      answer: "One-to-One or Many-to-Many",
+      explanation: "Both One-to-One and Many-to-Many allow other threads to continue execution if one blocks.",
+      emojis: ["🖥️"],
+      xp: 20
+    },
+    // Additional Multithreading Questions to complete 105 MCQs
+    {
+      id: 373,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "On a single-core CPU, multiple threads:",
+      options: [
+        "Run truly in parallel",
+        "Take turns through fast switching",
+        "Cannot execute",
+        "Use separate memory spaces"
+      ],
+      answer: "Take turns through fast switching",
+      explanation: "On a single-core CPU, threads take turns executing. Fast switching gives the illusion of parallelism.",
+      emojis: ["🔄"],
+      xp: 10
+    },
+    {
+      id: 374,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "Which of the following is true about threads?",
+      options: [
+        "Threads cannot share memory",
+        "Threads share code and data of the parent process",
+        "Threads always have separate address spaces",
+        "Threads cannot be scheduled by the OS"
+      ],
+      answer: "Threads share code and data of the parent process",
+      explanation: "Threads share memory and resources of the parent process but have their own PC, registers, and stack.",
+      emojis: ["🤝"],
+      xp: 10
+    },
+    {
+      id: 375,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "Threads improve system performance because they:",
+      options: [
+        "Require more memory",
+        "Run in separate processes",
+        "Allow multiple tasks to run simultaneously",
+        "Reduce CPU usage to zero"
+      ],
+      answer: "Allow multiple tasks to run simultaneously",
+      explanation: "Threads enable multitasking and concurrency, improving performance and responsiveness.",
+      emojis: ["📈"],
+      xp: 10
+    },
+    {
+      id: 376,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "Which of the following is NOT a thread component?",
+      options: [
+        "Stack",
+        "Register Set",
+        "Program Counter",
+        "File Descriptor Table"
+      ],
+      answer: "File Descriptor Table",
+      explanation: "File descriptors are part of the process resources, not the individual thread's private components.",
+      emojis: ["📁"],
+      xp: 10
+    },
+    {
+      id: 377,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "Threads share all of the following except:",
+      options: [
+        "Open files",
+        "Stack",
+        "Code",
+        "Global variables"
+      ],
+      answer: "Stack",
+      explanation: "Each thread has its own stack; code, global variables, and OS resources are shared.",
+      emojis: ["🔒"],
+      xp: 10
+    },
+    {
+      id: 378,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "Which of the following is a real-world example of threads?",
+      options: [
+        "Browser tabs loading different pages",
+        "Separate programs running independently",
+        "CPU cores executing instructions",
+        "File system storing files"
+      ],
+      answer: "Browser tabs loading different pages",
+      explanation: "Each tab can be a thread sharing the browser process resources but running independently in execution.",
+      emojis: ["🌐"],
+      xp: 10
+    },
+    {
+      id: 379,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "The mnemonic T-S-P stands for:",
+      options: [
+        "Thread ID, Stack, Program Counter",
+        "Task Scheduler Pointer",
+        "Thread Synchronization Protocol",
+        "Temporary Stack Process"
+      ],
+      answer: "Thread ID, Stack, Program Counter",
+      explanation: "T-S-P is used to remember that each thread has a Thread ID, Stack, and Program Counter.",
+      emojis: ["🧠"],
+      xp: 10
+    },
+    {
+      id: 380,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "Threads are lightweight because:",
+      options: [
+        "They consume the same resources as processes",
+        "They do not require separate memory for code and data",
+        "They run only on single-core CPUs",
+        "They are not scheduled"
+      ],
+      answer: "They do not require separate memory for code and data",
+      explanation: "Threads share the process memory for code and data, reducing resource consumption compared to processes.",
+      emojis: ["⚖️"],
+      xp: 10
+    },
+    {
+      id: 381,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "Multithreading in OS allows:",
+      options: [
+        "Only one thread to run at a time",
+        "Multiple threads to run concurrently",
+        "Threads to replace processes entirely",
+        "Threads to avoid CPU usage"
+      ],
+      answer: "Multiple threads to run concurrently",
+      explanation: "Multithreading allows multiple threads to execute concurrently, improving CPU utilization and responsiveness.",
+      emojis: ["🔄"],
+      xp: 10
+    },
+    {
+      id: 382,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 1,
+      question: "In a process, which of these resources is NOT shared among threads?",
+      options: [
+        "Global variables",
+        "Code",
+        "Stack",
+        "Open files"
+      ],
+      answer: "Stack",
+      explanation: "Each thread has its own stack to store local variables and function calls; other resources are shared.",
+      emojis: ["📚"],
+      xp: 10
+    },
+    // More Multithreading Questions - Types of Threads
+    {
+      id: 383,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "User-Level Threads (ULT) are managed by:",
+      options: [
+        "OS kernel",
+        "CPU scheduler",
+        "User-level libraries",
+        "File system"
+      ],
+      answer: "User-level libraries",
+      explanation: "ULTs are managed entirely in user space, and the OS kernel is unaware of them.",
+      emojis: ["👤"],
+      xp: 15
+    },
+    {
+      id: 384,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Kernel-Level Threads (KLT) are managed by:",
+      options: [
+        "User library",
+        "OS kernel",
+        "CPU alone",
+        "File system"
+      ],
+      answer: "OS kernel",
+      explanation: "KLTs are managed by the OS kernel, allowing true parallel execution on multiple CPUs.",
+      emojis: ["⚡"],
+      xp: 15
+    },
+    {
+      id: 385,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Advantages of ULT include:",
+      options: [
+        "True parallelism",
+        "Fast context switching",
+        "Blocking isolation",
+        "Full OS resource access"
+      ],
+      answer: "Fast context switching",
+      explanation: "ULTs have fast context switching since no kernel intervention is needed.",
+      emojis: ["🚀"],
+      xp: 15
+    },
+    {
+      id: 386,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Disadvantages of KLT include:",
+      options: [
+        "Cannot utilize multiple CPUs",
+        "Slower context switching",
+        "OS unaware of threads",
+        "Limited programming language support"
+      ],
+      answer: "Slower context switching",
+      explanation: "KLTs involve kernel-level operations, making context switching slower.",
+      emojis: ["🐌"],
+      xp: 15
+    },
+    {
+      id: 387,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "ULTs are highly portable because:",
+      options: [
+        "They depend on OS kernel",
+        "They are managed by user-space libraries",
+        "They require hardware-specific features",
+        "They bypass thread libraries"
+      ],
+      answer: "They are managed by user-space libraries",
+      explanation: "ULTs are managed by user-space libraries and do not depend on OS-specific features.",
+      emojis: ["🌍"],
+      xp: 15
+    },
+    {
+      id: 388,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "If one thread blocks in KLT:",
+      options: [
+        "All threads block",
+        "Other threads can continue",
+        "The process terminates",
+        "CPU halts"
+      ],
+      answer: "Other threads can continue",
+      explanation: "Kernel threads allow other threads to continue executing even if one thread is blocked.",
+      emojis: ["✅"],
+      xp: 15
+    },
+    {
+      id: 389,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which of these is FALSE about ULT?",
+      options: [
+        "OS is unaware of ULTs",
+        "Context switch is fast",
+        "True parallelism is supported",
+        "User-space management"
+      ],
+      answer: "True parallelism is supported",
+      explanation: "ULTs cannot utilize multiple cores simultaneously; they rely on the process for scheduling.",
+      emojis: ["❌"],
+      xp: 15
+    },
+    {
+      id: 390,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which is TRUE about KLT?",
+      options: [
+        "Managed in user-space",
+        "Cannot run on multiple CPUs",
+        "OS knows and schedules threads",
+        "Context switching is always fast"
+      ],
+      answer: "OS knows and schedules threads",
+      explanation: "Kernel threads are visible to the OS, which can schedule them on multiple CPUs.",
+      emojis: ["✅"],
+      xp: 15
+    },
+    {
+      id: 391,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Blocking in ULT affects:",
+      options: [
+        "Only the blocked thread",
+        "Entire process",
+        "Other processes",
+        "OS scheduler"
+      ],
+      answer: "Entire process",
+      explanation: "In ULT, if one thread performs a blocking operation, the whole process stops until it completes.",
+      emojis: ["🚫"],
+      xp: 15
+    },
+    {
+      id: 392,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Threads are used for:",
+      options: [
+        "Parallelism, responsiveness, resource sharing",
+        "Slow communication",
+        "Isolating memory",
+        "Single-task execution"
+      ],
+      answer: "Parallelism, responsiveness, resource sharing",
+      explanation: "Threads allow multiple tasks to run concurrently and share resources efficiently.",
+      emojis: ["🎯"],
+      xp: 15
+    },
+    // Final Multithreading Questions to complete 105 MCQs
+    {
+      id: 393,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Processes run in:",
+      options: [
+        "Shared memory space",
+        "Separate memory space",
+        "Kernel space only",
+        "Registers only"
+      ],
+      answer: "Separate memory space",
+      explanation: "Each process has its own address space, providing isolation from other processes.",
+      emojis: ["🏠"],
+      xp: 15
+    },
+    {
+      id: 394,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Threads run in:",
+      options: [
+        "Separate memory space",
+        "Shared memory space of the parent process",
+        "Disk storage",
+        "Only kernel space"
+      ],
+      answer: "Shared memory space of the parent process",
+      explanation: "Threads share the memory space of their parent process, enabling fast communication and resource sharing.",
+      emojis: ["🤝"],
+      xp: 15
+    },
+    {
+      id: 395,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which has faster context switching?",
+      options: [
+        "Process",
+        "Thread",
+        "Both same",
+        "None"
+      ],
+      answer: "Thread",
+      explanation: "Thread context switches are faster because threads share memory and resources; process switches require saving and restoring the entire memory context.",
+      emojis: ["⚡"],
+      xp: 15
+    },
+    {
+      id: 396,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Fault isolation is stronger in:",
+      options: [
+        "Thread-based multitasking",
+        "Process-based multitasking",
+        "Both same",
+        "None"
+      ],
+      answer: "Process-based multitasking",
+      explanation: "If a process crashes, it does not affect other processes. Threads share address space, so one faulty thread may crash the process.",
+      emojis: ["🛡️"],
+      xp: 15
+    },
+    {
+      id: 397,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Communication is faster in:",
+      options: [
+        "Process-based multitasking",
+        "Thread-based multitasking",
+        "Both same",
+        "None"
+      ],
+      answer: "Thread-based multitasking",
+      explanation: "Threads share memory, allowing faster communication compared to inter-process communication (IPC) required between processes.",
+      emojis: ["💬"],
+      xp: 15
+    },
+    {
+      id: 398,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Threads are more responsive because:",
+      options: [
+        "They cannot block",
+        "One thread can continue executing while another is blocked",
+        "Processes are faster",
+        "They avoid CPU scheduling"
+      ],
+      answer: "One thread can continue executing while another is blocked",
+      explanation: "Threads allow part of a program to respond while other threads are executing long tasks or waiting for I/O.",
+      emojis: ["⚡"],
+      xp: 15
+    },
+    {
+      id: 399,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which multitasking type uses IPC for communication?",
+      options: [
+        "Process-based",
+        "Thread-based",
+        "Both",
+        "Neither"
+      ],
+      answer: "Process-based",
+      explanation: "Processes have separate memory spaces, so they must use IPC to communicate.",
+      emojis: ["📡"],
+      xp: 15
+    },
+    {
+      id: 400,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which multitasking type is lightweight?",
+      options: [
+        "Process-based",
+        "Thread-based",
+        "Both same",
+        "None"
+      ],
+      answer: "Thread-based",
+      explanation: "Threads share resources of the parent process, reducing creation and management overhead.",
+      emojis: ["⚖️"],
+      xp: 15
+    },
+    {
+      id: 401,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Example of process-based multitasking:",
+      options: [
+        "Browser + Music player",
+        "Browser threads for UI + download",
+        "Multi-threaded server",
+        "Kernel threads"
+      ],
+      answer: "Browser + Music player",
+      explanation: "Different processes like a browser and a music player run independently in separate memory spaces.",
+      emojis: ["🌐"],
+      xp: 15
+    },
+    {
+      id: 402,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Example of thread-based multitasking:",
+      options: [
+        "Browser + Music player",
+        "Browser threads for navigation + download",
+        "Separate operating system processes",
+        "File system threads"
+      ],
+      answer: "Browser threads for navigation + download",
+      explanation: "Multiple threads within a process handle different tasks like navigation and downloading simultaneously.",
+      emojis: ["🧵"],
+      xp: 15
+    },
+    {
+      id: 403,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Threads share:",
+      options: [
+        "Stack",
+        "Program Counter",
+        "Registers",
+        "Global memory and files"
+      ],
+      answer: "Global memory and files",
+      explanation: "Threads share global memory and OS resources like files; private data includes stack, registers, and PC.",
+      emojis: ["📁"],
+      xp: 15
+    },
+    {
+      id: 404,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which is more scalable on multi-core CPUs?",
+      options: [
+        "Process-based multitasking",
+        "Thread-based multitasking",
+        "Single-threaded",
+        "None"
+      ],
+      answer: "Thread-based multitasking",
+      explanation: "Threads allow multiple tasks to run on different cores simultaneously, making better use of hardware resources.",
+      emojis: ["🖥️"],
+      xp: 15
+    },
+    {
+      id: 405,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which type of multitasking has higher overhead?",
+      options: [
+        "Process-based",
+        "Thread-based",
+        "Both same",
+        "None"
+      ],
+      answer: "Process-based",
+      explanation: "Process creation and context switching are more expensive due to separate memory spaces and OS management.",
+      emojis: ["💰"],
+      xp: 15
+    },
+    {
+      id: 406,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Threads vs Processes: Which is true?",
+      options: [
+        "Processes are lighter",
+        "Threads share memory",
+        "Processes share memory",
+        "Threads cannot be scheduled"
+      ],
+      answer: "Threads share memory",
+      explanation: "Threads share the memory space of the process, while processes have separate address spaces.",
+      emojis: ["✅"],
+      xp: 15
+    },
+    {
+      id: 407,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Many-to-One model maps:",
+      options: [
+        "Many kernel threads → 1 user thread",
+        "Many user threads → 1 kernel thread",
+        "1 user thread → 1 kernel thread",
+        "Threads unmanaged"
+      ],
+      answer: "Many user threads → 1 kernel thread",
+      explanation: "Many-to-One maps multiple user threads to a single kernel thread, simple but blocks if one thread blocks.",
+      emojis: ["🔗"],
+      xp: 15
+    },
+    {
+      id: 408,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "One-to-One model maps:",
+      options: [
+        "Many U → 1 K",
+        "1 U → 1 K",
+        "Many U ↔ Many K",
+        "Threads unmanaged"
+      ],
+      answer: "1 U → 1 K",
+      explanation: "Each user thread is mapped to one kernel thread, supporting true concurrency on multiprocessors.",
+      emojis: ["🔗"],
+      xp: 15
+    },
+    {
+      id: 409,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Many-to-Many model allows:",
+      options: [
+        "Many user threads ↔ many kernel threads",
+        "1 user thread → 1 kernel thread",
+        "Many U → 1 K",
+        "No parallelism"
+      ],
+      answer: "Many user threads ↔ many kernel threads",
+      explanation: "Many-to-Many provides flexible mapping for better scalability and multiprocessor utilization.",
+      emojis: ["🔄"],
+      xp: 15
+    },
+    {
+      id: 410,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Advantage of One-to-One model:",
+      options: [
+        "Simple implementation",
+        "True parallelism",
+        "Cannot run multiple threads",
+        "Fastest context switch"
+      ],
+      answer: "True parallelism",
+      explanation: "One-to-One allows each thread to run on separate CPUs simultaneously.",
+      emojis: ["⚡"],
+      xp: 15
+    },
+    {
+      id: 411,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Disadvantage of Many-to-One model:",
+      options: [
+        "True parallelism",
+        "Blocking problem",
+        "OS scheduling",
+        "Flexible mapping"
+      ],
+      answer: "Blocking problem",
+      explanation: "If one thread blocks, all threads in Many-to-One model block.",
+      emojis: ["🚫"],
+      xp: 15
+    },
+    {
+      id: 412,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Analogy for Many-to-One model:",
+      options: [
+        "Students go directly to teacher",
+        "Students report through class rep",
+        "Teacher cooks meals",
+        "Students work individually"
+      ],
+      answer: "Students report through class rep",
+      explanation: "All messages pass through one representative; blocking affects all threads.",
+      emojis: ["👥"],
+      xp: 15
+    },
+    {
+      id: 413,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Many-to-Many model pros include:",
+      options: [
+        "True parallelism, flexible mapping",
+        "High overhead",
+        "Blocking problem",
+        "OS unaware"
+      ],
+      answer: "True parallelism, flexible mapping",
+      explanation: "Many-to-Many provides both concurrency and flexibility, supporting multiprocessors.",
+      emojis: ["🎯"],
+      xp: 15
+    },
+    {
+      id: 414,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which model cannot fully use multiple cores?",
+      options: [
+        "Many-to-One",
+        "One-to-One",
+        "Many-to-Many",
+        "Kernel threads"
+      ],
+      answer: "Many-to-One",
+      explanation: "Many-to-One maps all user threads to a single kernel thread, restricting parallelism.",
+      emojis: ["❌"],
+      xp: 15
+    },
+    {
+      id: 415,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which model has highest complexity?",
+      options: [
+        "Many-to-One",
+        "One-to-One",
+        "Many-to-Many",
+        "Single-thread"
+      ],
+      answer: "Many-to-Many",
+      explanation: "Many-to-Many allows flexible mapping but requires complex scheduling and management.",
+      emojis: ["🧩"],
+      xp: 15
+    },
+    {
+      id: 416,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Analogy for One-to-One model:",
+      options: [
+        "Students report via rep",
+        "Each student talks directly to teacher",
+        "Students wait for turn",
+        "All students share one tool"
+      ],
+      answer: "Each student talks directly to teacher",
+      explanation: "Each thread communicates directly with kernel, allowing true parallelism.",
+      emojis: ["👨‍🏫"],
+      xp: 15
+    },
+    {
+      id: 417,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "True about multithreading models:",
+      options: [
+        "Many-to-One supports multiprocessor",
+        "One-to-One cannot run parallel",
+        "Many-to-Many avoids blocking",
+        "None"
+      ],
+      answer: "Many-to-Many avoids blocking",
+      explanation: "Many-to-Many model allows other threads to run if one blocks.",
+      emojis: ["✅"],
+      xp: 15
+    },
+    {
+      id: 418,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Model with highest kernel overhead:",
+      options: [
+        "Many-to-One",
+        "One-to-One",
+        "Many-to-Many",
+        "User-Level"
+      ],
+      answer: "One-to-One",
+      explanation: "Each user thread has a corresponding kernel thread, increasing resource usage.",
+      emojis: ["💰"],
+      xp: 15
+    },
+    {
+      id: 419,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Many-to-One mapping is suitable for:",
+      options: [
+        "Single-core CPUs",
+        "Multi-core CPUs",
+        "High parallelism",
+        "Kernel threads"
+      ],
+      answer: "Single-core CPUs",
+      explanation: "Many-to-One is lightweight and works well on single-core systems where true parallelism is not required.",
+      emojis: ["🖥️"],
+      xp: 15
+    },
+    {
+      id: 420,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Thread blocking in Many-to-Many model:",
+      options: [
+        "Blocks all threads",
+        "Others can continue",
+        "Halts process",
+        "Only kernel halts"
+      ],
+      answer: "Others can continue",
+      explanation: "Flexible mapping allows other threads to run when one thread blocks.",
+      emojis: ["✅"],
+      xp: 15
+    },
+    {
+      id: 421,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Best balance between concurrency and efficiency:",
+      options: [
+        "Many-to-One",
+        "One-to-One",
+        "Many-to-Many",
+        "User-Level"
+      ],
+      answer: "Many-to-Many",
+      explanation: "Many-to-Many provides concurrency, efficiency, and supports multiprocessor systems.",
+      emojis: ["⚖️"],
+      xp: 15
+    },
+    {
+      id: 422,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which of these improves overall system throughput?",
+      options: [
+        "Using single-threaded programs",
+        "Using multithreading",
+        "Avoiding parallelism",
+        "Increasing process overhead"
+      ],
+      answer: "Using multithreading",
+      explanation: "Multithreading allows multiple tasks to execute concurrently, improving throughput.",
+      emojis: ["📈"],
+      xp: 15
+    },
+    {
+      id: 423,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Threads consume fewer resources than processes because:",
+      options: [
+        "They use separate memory spaces",
+        "They share address space of the process",
+        "They do not execute",
+        "OS ignores them"
+      ],
+      answer: "They share address space of the process",
+      explanation: "Threads share code, data, and OS resources of the process, reducing resource consumption.",
+      emojis: ["💰"],
+      xp: 15
+    },
+    {
+      id: 424,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Scalability is improved by threads because:",
+      options: [
+        "Threads cannot run on multiple CPUs",
+        "Multiple threads can execute on multiple processors simultaneously",
+        "Threads block each other",
+        "Threads reduce CPU usage"
+      ],
+      answer: "Multiple threads can execute on multiple processors simultaneously",
+      explanation: "Threads can utilize multiple cores, allowing programs to scale efficiently with hardware.",
+      emojis: ["📈"],
+      xp: 15
+    },
+    {
+      id: 425,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Thread communication is enhanced using:",
+      options: [
+        "Mutex, semaphore, condition variables",
+        "IPC only",
+        "Disk storage",
+        "File copying"
+      ],
+      answer: "Mutex, semaphore, condition variables",
+      explanation: "Synchronization primitives help threads communicate safely in shared memory.",
+      emojis: ["🔒"],
+      xp: 15
+    },
+    {
+      id: 426,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which of these is an example of threads improving responsiveness?",
+      options: [
+        "Web browser scrolling while a video loads",
+        "Single-threaded calculator",
+        "Process crash halting all programs",
+        "Kernel thread blocking"
+      ],
+      answer: "Web browser scrolling while a video loads",
+      explanation: "Threads allow parts of the program to work independently, improving user interaction.",
+      emojis: ["🌐"],
+      xp: 15
+    },
+    {
+      id: 427,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Threads reduce context switching time because:",
+      options: [
+        "Each thread has separate address space",
+        "Threads share memory, only PC, registers, and stack are saved",
+        "OS ignores threads",
+        "Threads avoid scheduling"
+      ],
+      answer: "Threads share memory, only PC, registers, and stack are saved",
+      explanation: "Only minimal context information needs to be saved, unlike full process context switches.",
+      emojis: ["⚡"],
+      xp: 15
+    },
+    {
+      id: 428,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Threads improve microprocessor utilization by:",
+      options: [
+        "Running on a single core only",
+        "Mapping to multiple CPUs for true parallelism",
+        "Avoiding execution",
+        "Reducing memory usage only"
+      ],
+      answer: "Mapping to multiple CPUs for true parallelism",
+      explanation: "Threads can execute simultaneously on different cores, fully utilizing hardware capabilities.",
+      emojis: ["🖥️"],
+      xp: 15
+    },
+    {
+      id: 429,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Economic benefit of threads:",
+      options: [
+        "Creating a thread is cheaper than creating a process",
+        "Threads use more CPU",
+        "Threads require more memory",
+        "Threads increase process overhead"
+      ],
+      answer: "Creating a thread is cheaper than creating a process",
+      explanation: "Threads share resources, so creation and management are faster and less expensive than processes.",
+      emojis: ["💰"],
+      xp: 15
+    },
+    {
+      id: 430,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Which of the following is NOT a thread benefit?",
+      options: [
+        "Higher throughput",
+        "Reduced context switching time",
+        "Separate memory for each thread",
+        "Better multiprocessor usage"
+      ],
+      answer: "Separate memory for each thread",
+      explanation: "Threads share memory, which is a benefit, not a separate memory per thread.",
+      emojis: ["❌"],
+      xp: 15
+    },
+    {
+      id: 431,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Overall, threads improve:",
+      options: [
+        "Performance, scalability, and efficiency",
+        "Only memory isolation",
+        "Only OS scheduling",
+        "Only disk usage"
+      ],
+      answer: "Performance, scalability, and efficiency",
+      explanation: "Threads provide concurrency, resource sharing, and parallel execution, boosting performance.",
+      emojis: ["📈"],
+      xp: 15
+    },
+    {
+      id: 432,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Callback RPC allows:",
+      options: [
+        "Only server to call client",
+        "Both client and server can call each other",
+        "Only batch requests",
+        "No network communication"
+      ],
+      answer: "Both client and server can call each other",
+      explanation: "Callback RPC is suitable for interactive applications.",
+      emojis: ["📞"],
+      xp: 15
+    },
+    {
+      id: 433,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Broadcast RPC sends requests to:",
+      options: [
+        "One server",
+        "All servers on the network",
+        "Only local process",
+        "OS kernel"
+      ],
+      answer: "All servers on the network",
+      explanation: "Broadcast RPC allows sending a request simultaneously to multiple servers.",
+      emojis: ["📡"],
+      xp: 15
+    },
+    {
+      id: 434,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Batch-mode RPC is used to:",
+      options: [
+        "Send each request individually",
+        "Group multiple requests into one message",
+        "Avoid communication",
+        "Replace threads"
+      ],
+      answer: "Group multiple requests into one message",
+      explanation: "Reduces communication overhead by combining multiple requests.",
+      emojis: ["📦"],
+      xp: 15
+    },
+    {
+      id: 435,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "RPC advantages include:",
+      options: [
+        "Easy communication, hides network complexity",
+        "Always faster than local calls",
+        "Supports pointers",
+        "No network failures"
+      ],
+      answer: "Easy communication, hides network complexity",
+      explanation: "RPC abstracts networking details, but can be slower and does not support pointer passing directly.",
+      emojis: ["✅"],
+      xp: 15
+    },
+    {
+      id: 436,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "RPC disadvantages include:",
+      options: [
+        "Limited parameter passing, slower than local calls, network failures possible",
+        "True parallelism",
+        "Thread management",
+        "Kernel-level execution"
+      ],
+      answer: "Limited parameter passing, slower than local calls, network failures possible",
+      explanation: "RPC has overhead due to network latency and restrictions on passing pointers.",
+      emojis: ["❌"],
+      xp: 15
+    },
+    {
+      id: 437,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "RPC vs REST: RPC is better for:",
+      options: [
+        "Resource-oriented web APIs",
+        "Remote function calls, performance-heavy tasks",
+        "Stateless communication",
+        "File system operations"
+      ],
+      answer: "Remote function calls, performance-heavy tasks",
+      explanation: "RPC focuses on invoking functions across machines efficiently (e.g., gRPC).",
+      emojis: ["⚡"],
+      xp: 15
+    },
+    {
+      id: 438,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "REST is better for:",
+      options: [
+        "Performance-critical RPC tasks",
+        "Resource-oriented, stateless web APIs",
+        "Kernel threads",
+        "Local threading"
+      ],
+      answer: "Resource-oriented, stateless web APIs",
+      explanation: "REST is suited for web applications needing stateless communication.",
+      emojis: ["🌐"],
+      xp: 15
+    },
+    {
+      id: 439,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "RPC makes remote calls appear:",
+      options: [
+        "Local calls to the programmer",
+        "Kernel-level operations",
+        "Threads",
+        "Hardware interrupts"
+      ],
+      answer: "Local calls to the programmer",
+      explanation: "RPC abstracts networking so that function calls to remote systems appear local.",
+      emojis: ["🎭"],
+      xp: 15
+    },
+    {
+      id: 440,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "In RPC, binding involves:",
+      options: [
+        "Executing thread",
+        "Naming and locating the server dynamically",
+        "Context switching",
+        "Sharing stack"
+      ],
+      answer: "Naming and locating the server dynamically",
+      explanation: "Binding ensures the client can find and call the appropriate server procedure.",
+      emojis: ["🔗"],
+      xp: 15
+    },
+    {
+      id: 441,
+      type: "mcq",
+      category: "multithreading",
+      difficulty: 2,
+      question: "Runtime system in RPC is responsible for:",
+      options: [
+        "Network communication and handling errors",
+        "Only executing client code",
+        "Scheduling threads",
+        "Kernel-level execution"
+      ],
+      answer: "Network communication and handling errors",
+      explanation: "Runtime manages underlying networking, marshaling, and fault handling transparently.",
+      emojis: ["⚙️"],
+      xp: 15
     }
   ];
 
@@ -5169,7 +7201,8 @@ export const quizData = [
   { id: "deadlocks", name: "Deadlocks", icon: "🔒", color: "red" },
   { id: "file-systems", name: "File Systems", icon: "📁", color: "orange" },
   { id: "synchronization", name: "Synchronization", icon: "🤝", color: "indigo" },
-  { id: "networking", name: "Networking", icon: "🌐", color: "teal" }
+  { id: "networking", name: "Networking", icon: "🌐", color: "teal" },
+  { id: "multithreading", name: "Multithreading", icon: "🧵", color: "purple" }
 ];
 
 export const difficultyLevels = [
