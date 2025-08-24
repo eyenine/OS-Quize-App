@@ -9,8 +9,7 @@ import {
   Trophy, 
   TrendingUp, 
   Target,
-  Zap,
-  Star
+  Brain
 } from 'lucide-react';
 import { calculateXPProgress, getLevelTitle } from '../utils/xpSystem';
 import { categories } from '../data/quizData';
@@ -40,6 +39,15 @@ const Home = () => {
       borderColor: 'border-green-200'
     },
     {
+      title: 'Enhanced Quiz',
+      description: 'Adaptive quizzes with hints and explanations',
+      icon: Gamepad2,
+      href: '/enhanced-quiz',
+      color: 'from-teal-500 to-teal-600',
+      bgColor: 'from-teal-50 to-teal-100',
+      borderColor: 'border-teal-200'
+    },
+    {
       title: 'Challenge Mode',
       description: 'Compete with friends locally',
       icon: Sword,
@@ -47,6 +55,15 @@ const Home = () => {
       color: 'from-purple-500 to-purple-600',
       bgColor: 'from-purple-50 to-purple-100',
       borderColor: 'border-purple-200'
+    },
+    {
+      title: 'OS Algorithms',
+      description: 'Interactive algorithm visualizations and simulations',
+      icon: Brain,
+      href: '/algorithms',
+      color: 'from-pink-500 to-pink-600',
+      bgColor: 'from-pink-50 to-pink-100',
+      borderColor: 'border-pink-200'
     },
     {
       title: 'Leaderboard',
